@@ -64,6 +64,7 @@ window.Classroom = (function () {
       let j = 0;
       sec.querySelectorAll(EDITABLE).forEach(el => {
         if (el.closest('button') || el.querySelector(EDITABLE)) return;
+        if (el.closest('[data-noedit],.ctlbox,.livecode,.chartbox,.listbox,.bars,.lc,.pane,.cq,table[id]')) return;  // 실습 도구의 바뀌는 글자는 편집 제외
         el.dataset.ek = 's' + i + '-' + (j++);
         el.dataset.eo = hash(el.innerHTML);
         el._orig = el.innerHTML;

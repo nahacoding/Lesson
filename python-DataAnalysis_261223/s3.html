@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3차시 리스트와 딕셔너리</title>
+<meta name="claude:search" content="고등학생 파이썬 데이터 분석 수업 3차시 웹 슬라이드 교안입니다. 인덱싱 · 슬라이싱 · append · 리스트와 for · 딕셔너리 · 표로 만들기을(를) 한 장씩 넘기며 배우고, 결과 맞히기와 클릭형 실습, 복사 버튼이 있는 미션 코드가 있습니다. 선생님이 블록별로 잠금을 켜고 끄는 교사 메뉴가 있습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/lesson.css">
+<link rel="stylesheet" href="assets/classroom.css">
+<style>@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}</style>
+</head>
+<body>
+<main id="stage">
+<div class="top"><p>파이썬 데이터 분석으로 만드는 나의 포트폴리오 · 1~3차시 질문 만들기와 기본 문법</p><span class="chip">3 / 9차시</span></div>
+<section class="sl" id="cover" data-c="0">
+  <div class="ct">
+    <p class="k">해성여자고등학교 · 파이썬 데이터 분석</p>
+    <h1>3차시<br>리스트와 딕셔너리</h1>
+    <p class="sub">인덱싱 · 슬라이싱 · append · 리스트와 for · 딕셔너리 · 표로 만들기</p>
+    <div class="need"><b>실습 노트북 열기</b><span>아래 버튼으로 Colab에서 열고 <b style="font-size:inherit">파일 → 드라이브에 사본 저장</b>을 먼저 누릅니다.</span>
+      <a class="colab" data-nb="3차시_실습노트북_리스트딕셔너리.ipynb" target="_blank" rel="noopener">Colab에서 3차시 실습 노트북 열기 ↗</a></div>
+  </div>
+  <div class="toc"><h2>목차</h2><button data-go="1"><i style="color:#7b8794">01</i><span><b>도입</b><small>오늘의 흐름, 복습 퀴즈</small></span><em>2–3</em></button><button data-go="3"><i style="color:var(--blue)">02</i><span><b>블록 1 · 리스트</b><small>인덱싱 · 슬라이싱 실험실, 일주일 기온</small></span><em>4–7</em></button><button data-go="7"><i style="color:var(--teal)">03</i><span><b>블록 2 · 리스트와 for</b><small>세기 · 합계 · 평균, 한 달 미세먼지</small></span><em>8–10</em></button><button data-go="10"><i style="color:var(--amber)">04</i><span><b>블록 3 · 딕셔너리</b><small>키와 값, 투표 집계, 표로 만들기</small></span><em>11–15</em></button><button data-go="15"><i style="color:var(--red)">05</i><span><b>내 주제와 정리</b><small>데이터 카드, AI 프롬프트, 출구 퀴즈</small></span><em>16–18</em></button></div>
+</section><section class="sl" data-c="1"><h2>오늘은 값 여러 개를 한 번에 담아 꺼내고 세어 봅니다</h2><p class="lead">블록마다 설명 3분 → 따라하기 3분 → 미션 4분. 먼저 끝나면 도전 과제로 넘어갑니다.</p><div class="body"><div class="tl"><div style="flex:5;--b:#eef1f6;--f:var(--navy)"><b>5분</b><span>복습 · 목표</span></div><div style="flex:10;--b:var(--blue);--f:#fff"><b>10분 · 블록 1</b><span>리스트 · 인덱싱 · 슬라이싱</span></div><div style="flex:10;--b:var(--teal);--f:#fff"><b>10분 · 블록 2</b><span>리스트 + for 집계</span></div><div style="flex:10;--b:var(--amber);--f:#fff"><b>10분 · 블록 3</b><span>딕셔너리 · 표</span></div><div style="flex:10;--b:var(--rsoft);--f:var(--red)"><b>10분 · 내 주제</b><span>데이터 찾기 + 데이터 카드</span></div><div style="flex:5;--b:#eef1f6;--f:var(--navy)"><b>5분</b><span>출구 퀴즈</span></div></div><div class="gl"><div style="border-color:var(--blue)"><b>여러 값을 한 줄로 담기</b><span>리스트를 만들고 번호로 꺼낸다</span></div><div style="border-color:var(--teal)"><b>리스트를 반복하며 계산하기</b><span>for · sum · max로 요약한다</span></div><div style="border-color:var(--amber)"><b>이름표로 값 찾기</b><span>딕셔너리로 세고 표로 바꾼다</span></div></div></div></section><section class="sl" data-c="1"><h2>복습 퀴즈: 지난 시간 코드를 실행하면?</h2><p class="lead">답을 말해 본 뒤 [결과 보기]를 누릅니다.</p><div class="body"><div class="qz" style="grid-template-columns:repeat(3,1fr)"><div><p class="q">for i in range(2, 8, 2):
+    print(i)</p><button class="rv" type="button">결과 보기</button><div class="ans" hidden>2 4 6</div><p class="why">끝 숫자 8은 포함하지 않습니다.</p></div><div><p class="q">x = 80
+if x &gt; 80: print(&quot;나쁨&quot;)
+else: print(&quot;보통&quot;)</p><button class="rv" type="button">결과 보기</button><div class="ans" hidden>보통</div><p class="why">80 > 80 은 False</p></div><div><p class="q">n = 0
+while n &lt; 3:
+    n = n + 1
+print(n)</p><button class="rv" type="button">결과 보기</button><div class="ans" hidden>3</div><p class="why">n이 3이 되면 조건이 False</p></div></div></div></section><section class="sl " data-c="2"><h2>리스트는 대괄호 안에 값을 순서대로 담은 상자 줄입니다</h2><div class="body"><div class="g" style="grid-template-columns:1.1fr 1fr;gap:1.6rem;align-items:start"><div><div class="codebox"><div class="hd"><span>따라하기 1-1</span><button class="cp" type="button" data-for="c1">복사</button></div><pre id="c1">temps = [3, 5, 9, 12, 8, 6, 4]  <span class="c"># 최고기온</span>
+<span class="f">print</span>(temps)
+<span class="f">print</span>(<span class="f">len</span>(temps))    <span class="c"># 개수: 7</span>
+
+<span class="f">print</span>(temps[0])      <span class="c"># 첫 번째: 3</span>
+<span class="f">print</span>(temps[-1])     <span class="c"># 마지막: 4</span>
+<span class="f">print</span>(temps[1:4])    <span class="c"># 1,2,3번: [5, 9, 12]</span>
+
+temps.append(7)      <span class="c"># 맨 뒤에 추가</span>
+temps[0] = 2         <span class="c"># 값 바꾸기</span>
+<span class="f">print</span>(temps)</pre></div></div><div><ul class="pts"><li><span class="num">1</span><p><b>번호는 0부터</b><br>첫 값이 <code>[0]</code>, 두 번째가 <code>[1]</code></p></li><li><span class="num">2</span><p><b>음수 번호</b><br><code>[-1]</code>은 맨 끝, <code>[-2]</code>는 끝에서 둘째</p></li><li><span class="num">3</span><p><b>슬라이싱 <code>[a:b]</code></b><br>a부터 b <b>앞</b>까지. range처럼 끝은 빠져요</p></li><li><span class="num">4</span><p><b><code>append</code></b><br>리스트 끝에 하나 추가</p></li></ul></div></div></div></section><section class="sl " data-c="2"><h2>실험실 · 번호와 슬라이싱을 바꾸면 어느 칸이 꺼내지는지 봅니다</h2><p class="lead">칸 위 작은 숫자가 앞에서 센 번호와 뒤에서 센 번호입니다.</p><div class="body"><div class="listbox" id="s3lst"></div><div class="g" style="grid-template-columns:1fr 1fr;gap:1.6rem;align-items:start"><div><div class="ctlbox"><label>temps 뒤에 붙일 것<input type="text" id="s3q" value="[1:4]"></label><div class="seg" id="s3ex"><button type="button">[0]</button><button type="button">[-1]</button><button type="button">[2:5]</button><button type="button">[:3]</button><button type="button">[4:]</button><button type="button">[::2]</button><button type="button">[7]</button></div></div></div><div><div class="ctlbox" style="background:#fff;border:.12rem solid var(--line)"><p class="lab">결과</p><p class="big" id="s3res"></p><p class="note">[7]처럼 없는 번호를 넣으면 오류가 납니다.</p></div></div></div></div></section><section class="sl " data-c="2"><h2>실행하기 전에 결과를 먼저 골라 봅니다</h2><div class="body"><p class="lab">a = ["인천", "송도", "청라", "부평"]</p><div class="tq cq"><div class="row" data-a="&quot;인천&quot;" data-o="&quot;인천&quot;|&quot;송도&quot;|&quot;부평&quot;|[&quot;송도&quot;, &quot;청라&quot;]|4|3" style="grid-template-columns:9rem 1fr 5rem"><code>a[0]</code><div class="opts"></div><span class="fb"></span></div><div class="row" data-a="&quot;부평&quot;" data-o="&quot;인천&quot;|&quot;송도&quot;|&quot;부평&quot;|[&quot;송도&quot;, &quot;청라&quot;]|4|3" style="grid-template-columns:9rem 1fr 5rem"><code>a[-1]</code><div class="opts"></div><span class="fb"></span></div><div class="row" data-a="[&quot;송도&quot;, &quot;청라&quot;]" data-o="&quot;인천&quot;|&quot;송도&quot;|&quot;부평&quot;|[&quot;송도&quot;, &quot;청라&quot;]|4|3" style="grid-template-columns:9rem 1fr 5rem"><code>a[1:3]</code><div class="opts"></div><span class="fb"></span></div><div class="row" data-a="4" data-o="&quot;인천&quot;|&quot;송도&quot;|&quot;부평&quot;|[&quot;송도&quot;, &quot;청라&quot;]|4|3" style="grid-template-columns:9rem 1fr 5rem"><code>len(a)</code><div class="opts"></div><span class="fb"></span></div></div><p class="tip"><b>헷갈리면</b> 0부터 세는지, 끝 번호를 빼는지 두 가지만 확인합니다.</p></div></section><section class="sl " data-c="2"><h2>미션 1 · 일주일 기온 리스트 다루기</h2><div class="body"><div class="g" style="grid-template-columns:1.25fr 1fr;gap:1.6rem;align-items:start"><div><div class="codebox"><div class="hd"><span>미션 1 · 빈칸 채우기</span><button class="cp" type="button" data-for="c2">복사</button></div><pre id="c2">temps = [3, 5, 9, 12, 8, 6, 4]
+
+<span class="f">print</span>(<span class="s">&quot;수요일:&quot;</span>, temps[<span class="bl">____</span>])
+<span class="f">print</span>(<span class="s">&quot;주말:&quot;</span>, temps[<span class="bl">____</span>])     <span class="c"># 토, 일</span>
+temps.append(<span class="bl">____</span>)              <span class="c"># 다음 주 월 10도</span>
+<span class="f">print</span>(<span class="s">&quot;개수:&quot;</span>, <span class="f">len</span>(temps))      <span class="c"># 8</span></pre></div></div><div><div style="background:var(--asoft);border-radius:.9rem;padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:.8rem"><p class="lab" style="color:var(--amber)">나와야 하는 결과</p><div class="outbox"><p>수요일: 9
+주말: [6, 4]
+개수: 8</p></div><p class="tip"><b>힌트</b> 월=0, 화=1, 수=2 … 일=6</p></div></div></div></div></section><section class="sl " data-c="3"><h2>for 값 in 리스트: 로 하나씩 꺼내며 세고 더합니다</h2><div class="body"><div class="g" style="grid-template-columns:1.1fr 1fr;gap:1.6rem;align-items:start"><div><div class="codebox"><div class="hd"><span>따라하기 2-1</span><button class="cp" type="button" data-for="c3">복사</button></div><pre id="c3">temps = [3, 5, 9, 12, 8, 6, 4]
+
+<span class="f">for</span> t <span class="f">in</span> temps:
+    <span class="f">print</span>(t, <span class="s">&quot;도&quot;</span>)
+warm = 0
+<span class="f">for</span> t <span class="f">in</span> temps:
+    <span class="f">if</span> t &gt;= 8:
+        warm = warm + 1
+<span class="f">print</span>(<span class="s">&quot;8도 이상:&quot;</span>, warm, <span class="s">&quot;일&quot;</span>)
+<span class="f">print</span>(<span class="f">sum</span>(temps), <span class="f">max</span>(temps), <span class="f">min</span>(temps))
+<span class="f">print</span>(<span class="s">&quot;평균:&quot;</span>, <span class="f">sum</span>(temps) / <span class="f">len</span>(temps))</pre></div></div><div><ul class="pts" style="--c:var(--teal)"><li><span class="num">1</span><p><b><code>for t in temps:</code></b><br>t에 값이 하나씩 차례로 들어와요</p></li><li><span class="num">2</span><p><b>세기 패턴</b><br><code>cnt = 0</code> → 조건이 맞으면 <code>cnt = cnt + 1</code></p></li><li><span class="num">3</span><p><b>내장 함수</b><br><code>sum</code> 합계 · <code>max</code> 최댓값 · <code>min</code> 최솟값 · <code>len</code> 개수</p></li><li><span class="num">4</span><p><b><code>round(x, 1)</code></b><br>소수 첫째 자리까지 반올림</p></li></ul></div></div></div></section><section class="sl " data-c="3"><h2>실험실 · 기준을 바꾸면 세는 날이 달라집니다</h2><p class="lead">for가 한 칸씩 지나가며 조건이 맞을 때만 1을 더합니다.</p><div class="body"><div class="g" style="grid-template-columns:1.3fr 1fr;gap:1.6rem;align-items:start"><div><div class="bars" id="s3bars"></div></div><div><div class="ctlbox"><label>기준 온도 = <span id="s3cv" class="big"></span><input type="range" id="s3cut" min="0" max="13" value="8"></label><p>센 날</p><p class="big" id="s3cnt"></p><div class="livecode" id="s3cc"></div></div></div></div></div></section><section class="sl " data-c="3"><h2>미션 2 · 한 달 미세먼지 리스트를 요약합니다</h2><div class="body"><div class="g" style="grid-template-columns:1.25fr 1fr;gap:1.6rem;align-items:start"><div><div class="codebox"><div class="hd"><span>미션 2 · 빈칸 채우기</span><button class="cp" type="button" data-for="c4">복사</button></div><pre id="c4">pm = [42, 88, 35, 61, 120, 77, 54, 93, 30, 46]
+
+bad = 0
+<span class="f">for</span> v <span class="f">in</span> pm:
+    <span class="f">if</span> v &gt;= <span class="bl">____</span>:
+        bad = bad + 1
+
+<span class="f">print</span>(<span class="s">&quot;나쁨 이상:&quot;</span>, bad, <span class="s">&quot;일&quot;</span>)
+<span class="f">print</span>(<span class="s">&quot;최고:&quot;</span>, <span class="bl">____</span>(pm))
+<span class="f">print</span>(<span class="s">&quot;평균:&quot;</span>, <span class="f">round</span>(<span class="f">sum</span>(pm) / <span class="bl">____</span>, 1))</pre></div></div><div><div style="background:var(--asoft);border-radius:.9rem;padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:.8rem"><p class="lab" style="color:var(--amber)">나와야 하는 결과</p><div class="outbox"><p>나쁨 이상: 3 일
+최고: 120
+평균: 64.6</p></div><p class="tip"><b>나쁨 기준</b> 2차시에 정한 81 이상</p></div></div></div></div></section><section class="sl " data-c="4"><h2>딕셔너리는 이름표(키)로 값을 찾는 사전입니다</h2><div class="body"><div class="g" style="grid-template-columns:1.1fr 1fr;gap:1.6rem;align-items:start"><div><div class="codebox"><div class="hd"><span>따라하기 3-1</span><button class="cp" type="button" data-for="c5">복사</button></div><pre id="c5">info = {<span class="s">&quot;구&quot;</span>: <span class="s">&quot;연수구&quot;</span>, <span class="s">&quot;PM10&quot;</span>: 38, <span class="s">&quot;PM2.5&quot;</span>: 17}
+<span class="f">print</span>(info[<span class="s">&quot;구&quot;</span>])        <span class="c"># 연수구</span>
+info[<span class="s">&quot;PM10&quot;</span>] = 41         <span class="c"># 값 바꾸기</span>
+info[<span class="s">&quot;측정소&quot;</span>] = <span class="s">&quot;송도&quot;</span>    <span class="c"># 새 키 추가</span>
+<span class="f">print</span>(info)
+
+<span class="f">for</span> k, v <span class="f">in</span> info.items():
+    <span class="f">print</span>(k, <span class="s">&quot;:&quot;</span>, v)</pre></div></div><div><div class="g" style="grid-template-columns:1fr;gap:1.6rem;align-items:start"><div><table class="tt"><tr><th></th><th>리스트</th><th>딕셔너리</th></tr><tr><td>모양</td><td><code>[ ]</code></td><td><code>{키: 값}</code></td></tr><tr><td>꺼내기</td><td>번호 <code>a[0]</code></td><td>이름 <code>d["구"]</code></td></tr><tr><td>어울리는 곳</td><td>순서 있는 값</td><td>항목별 값, 개수 세기</td></tr></table></div><div><p class="tip"><b>KeyError</b> 없는 키를 꺼내면 나는 오류. 대소문자 · 띄어쓰기까지 같아야 합니다.</p></div></div></div></div></div></section><section class="sl " data-c="4"><h2>투표 집계: 딕셔너리로 세고 판다스 표로 바꿉니다</h2><div class="body"><div class="g" style="grid-template-columns:1.15fr 1fr;gap:1.6rem;align-items:start"><div><div class="codebox"><div class="hd"><span>따라하기 3-2</span><button class="cp" type="button" data-for="c6">복사</button></div><pre id="c6" style="font-size:1.02rem">votes = [<span class="s">&quot;떡볶이&quot;</span>, <span class="s">&quot;마라탕&quot;</span>, <span class="s">&quot;떡볶이&quot;</span>, <span class="s">&quot;치킨&quot;</span>,
+         <span class="s">&quot;마라탕&quot;</span>, <span class="s">&quot;떡볶이&quot;</span>, <span class="s">&quot;치킨&quot;</span>, <span class="s">&quot;떡볶이&quot;</span>]
+
+count = {}
+<span class="f">for</span> v <span class="f">in</span> votes:
+    <span class="f">if</span> v <span class="f">in</span> count:
+        count[v] = count[v] + 1
+    <span class="f">else</span>:
+        count[v] = 1
+<span class="f">print</span>(count)
+
+<span class="f">import</span> pandas <span class="f">as</span> <span class="f">pd</span>
+df = <span class="f">pd</span>.DataFrame({<span class="s">&quot;메뉴&quot;</span>: list(count.keys()),
+                   <span class="s">&quot;표&quot;</span>: list(count.values())})
+df</pre></div></div><div><div style="background:var(--asoft);border-radius:.9rem;padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:.8rem"><p class="lab" style="color:var(--amber)">실행 결과</p><div class="outbox"><p>{&#x27;떡볶이&#x27;: 4, &#x27;마라탕&#x27;: 2, &#x27;치킨&#x27;: 2}</p></div><table class="dt"><tr><th></th><th>메뉴</th><th>표</th></tr><tr><td>0</td><td>떡볶이</td><td>4</td></tr><tr><td>1</td><td>마라탕</td><td>2</td></tr><tr><td>2</td><td>치킨</td><td>2</td></tr></table><p class="tip"><b>다음 차시 예고</b> 이 표가 판다스의 DataFrame입니다. 4차시부터 CSV 파일 전체를 이렇게 다룹니다.</p></div></div></div></div></section><section class="sl " data-c="4"><h2>미션 3 · 우리 반 등굣길 교통수단 집계</h2><div class="body"><div class="g" style="grid-template-columns:1.25fr 1fr;gap:1.6rem;align-items:start"><div><div class="codebox"><div class="hd"><span>미션 3 · 빈칸 채우기</span><button class="cp" type="button" data-for="c7">복사</button></div><pre id="c7" style="font-size:1.02rem">ways = [<span class="s">&quot;버스&quot;</span>, <span class="s">&quot;도보&quot;</span>, <span class="s">&quot;버스&quot;</span>, <span class="s">&quot;지하철&quot;</span>, <span class="s">&quot;도보&quot;</span>,
+        <span class="s">&quot;버스&quot;</span>, <span class="s">&quot;자전거&quot;</span>, <span class="s">&quot;버스&quot;</span>, <span class="s">&quot;지하철&quot;</span>, <span class="s">&quot;도보&quot;</span>]
+
+count = {}
+<span class="f">for</span> w <span class="f">in</span> ways:
+    <span class="f">if</span> w <span class="f">in</span> count:
+        count[w] = <span class="bl">____</span> + 1
+    <span class="f">else</span>:
+        count[w] = <span class="bl">____</span>
+
+<span class="f">for</span> k, v <span class="f">in</span> count.items():
+    <span class="f">print</span>(k, v, <span class="s">&quot;명&quot;</span>)
+<span class="f">print</span>(<span class="s">&quot;가장 많은 것:&quot;</span>, <span class="f">max</span>(count, key=count.get))</pre></div></div><div><div style="background:var(--asoft);border-radius:.9rem;padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:.8rem"><p class="lab" style="color:var(--amber)">나와야 하는 결과</p><div class="outbox"><p>버스 4 명
+도보 3 명
+지하철 2 명
+자전거 1 명
+가장 많은 것: 버스</p></div></div></div></div></div></section><section class="sl " data-c="4"><h2>빨간 오류가 나면 마지막 줄의 오류 이름부터 봅니다</h2><div class="body"><div class="err"><div class="r"><span class="nm">IndexError</span><p>없는 번호를 꺼낼 때<code>temps[7]</code></p><p class="fx">개수가 7이면 번호는 0~6입니다. len()으로 확인.</p></div><div class="r"><span class="nm">KeyError</span><p>없는 키를 꺼낼 때<code>info[&quot;pm10&quot;]</code></p><p class="fx">키 이름의 대소문자 · 띄어쓰기를 그대로 씁니다.</p></div><div class="r"><span class="nm">TypeError</span><p>숫자를 문자열로 담았을 때<code>sum([&quot;3&quot;, &quot;5&quot;])</code></p><p class="fx">리스트 안 값에 따옴표가 없는지 봅니다.</p></div></div><div class="ai1"><b>그래도 모르겠으면 AI에게</b><span>&quot;이 오류가 왜 났는지 원인만 설명해 줘. 고친 코드는 주지 마.&quot;</span></div></div></section><section class="sl " data-c="4"><h2>먼저 끝냈다면 도전 과제에 도전합니다</h2><p class="lead">실습 노트북 맨 아래 도전 셀에서 처음부터 만들어 봅니다.</p><div class="body"><div class="ch3"><div><small>도전 1</small><h3>최고 기온 요일</h3><p>기온 리스트와 요일 리스트로 가장 따뜻한 요일을 찾습니다.</p><code>temps.index(max(temps))</code></div><div><small>도전 2</small><h3>입력받아 리스트 만들기</h3><p>숫자 5개를 입력받아 리스트에 append하고 평균을 냅니다.</p><code>평균: 7.4</code></div><div><small>도전 3</small><h3>글자 수 세기</h3><p>"송도국제도시" 같은 문장에서 글자별 개수를 딕셔너리로 셉니다.</p><code>{&#x27;송&#x27;: 1, &#x27;도&#x27;: 2, ...}</code></div></div></div></section><section class="sl " data-c="5"><h2>포트폴리오 3칸 · 데이터를 찾아 데이터 카드를 씁니다</h2><div class="body"><div class="g" style="grid-template-columns:1.3fr 1fr;gap:1.6rem;align-items:start"><div><div class="pfcard"><div class="hd">📁 3. 데이터 카드</div><table><tr><th>항목</th><th>내 내용</th></tr><tr class="ex"><td>예</td><td>에어코리아 월별 대기오염도 · 2023-01~2024-12 · 인천 5개 구 · μg/m³ · 년월, 구, PM10</td></tr><tr><td>데이터 이름</td><td></td></tr><tr><td>출처 (기관 · 주소)</td><td></td></tr><tr><td>기간 · 지역 · 단위</td><td></td></tr><tr><td>열 이름 (최소 3개)</td><td></td></tr><tr><td>내 질문과 연결</td><td></td></tr></table><p style="padding:.8rem 1rem;font-size:1.15rem;color:var(--mut)">파일은 CSV로 내려받아 Colab 왼쪽 📁 에 올리거나 구글 드라이브에 저장합니다.</p></div></div><div><div><h3 style="margin-bottom:.8rem">어디서 찾을까?</h3><table class="tt"><tr><th>주제</th><th>사이트</th></tr><tr><td>날씨 · 기후</td><td>기상자료개방포털</td></tr><tr><td>미세먼지</td><td>에어코리아</td></tr><tr><td>인구 · 통계</td><td>KOSIS 국가통계포털</td></tr><tr><td>인천 생활</td><td>인천 열린데이터광장</td></tr><tr><td>여러 분야</td><td>공공데이터포털</td></tr></table></div></div></div></div></section><section class="sl " data-c="5"><h2>AI로 데이터를 찾을 때는 사이트와 검색어까지만 받습니다</h2><p class="lead">AI가 만든 숫자는 데이터가 아닙니다. 파일은 반드시 공식 사이트에서 내려받습니다.</p><div class="body"><div class="g" style="grid-template-columns:1.3fr 1fr;gap:1.6rem;align-items:start"><div><div class="codebox pbox"><div class="hd"><span>생성형 AI 새 대화에 붙여 넣습니다</span><button class="cp" type="button" data-for="p8">프롬프트 복사</button></div><pre id="p8">내 탐구 질문은 &quot;____&quot;이야.
+1) 이 질문에 쓸 만한 한국 공공데이터 사이트 3곳과 각 사이트에서 쓸 검색어를 알려 줘.
+2) 내려받은 CSV에 있으면 좋은 열 이름을 예로 들어 줘.
+데이터 파일 주소나 숫자는 지어내지 말고, 모르면 모른다고 해 줘.</pre></div></div><div><div style="background:var(--asoft);border-radius:.9rem;padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:.8rem"><p class="lab" style="color:var(--amber)">주의</p><ul class="pts" style="--c:var(--amber)"><li><span class="num">1</span><p><b>주소는 직접 확인</b><br>AI가 알려 준 링크가 없는 페이지일 수 있어요</p></li><li><span class="num">2</span><p><b>파일은 공식 사이트에서</b><br>AI가 만든 표를 데이터로 쓰지 않습니다</p></li><li><span class="num">3</span><p><b>AI 사용 기록</b><br>포트폴리오 맨 아래에 남기기</p></li></ul></div></div></div></div></section><section class="sl " data-c="5"><h2>출구 퀴즈: 실행하기 전에 답을 먼저 말해 봅니다</h2><div class="body"><div class="ex2"><div class="eq"><div><span class="num">1</span><code>a = [10, 20, 30, 40]
+print(a[1:3])</code><button class="rv" type="button">정답</button><div class="ans" hidden style="grid-column:2/-1">[20, 30] · 1번부터 3번 앞까지</div></div><div><span class="num">2</span><code>d = {&quot;송도&quot;: 3}
+d[&quot;송도&quot;] = d[&quot;송도&quot;] + 1
+print(d)</code><button class="rv" type="button">정답</button><div class="ans" hidden style="grid-column:2/-1">{&#x27;송도&#x27;: 4}</div></div><div><span class="num">3</span><code>print(len([1, [2, 3], 4]))</code><button class="rv" type="button">정답</button><div class="ans" hidden style="grid-column:2/-1">3 · 안쪽 리스트도 한 칸</div></div></div><div class="nx"><small>다음 차시 · 4차시</small><h3>판다스 시작</h3><p>CSV 파일을 불러와 표 전체를 한눈에 살펴봅니다.</p><p>인천 구별 미세먼지 · 청소년 생활 설문 데이터</p><p class=pp>준비: 내 데이터 CSV 파일을 구글 드라이브에 올려 오기</p></div></div></div></section>
+<nav id="nav" aria-label="교안 이동">
+  <button class="ch" data-go="0">처음</button><button class="ch" data-go="1">도입</button><button class="ch" data-go="3">블록 1</button><button class="ch" data-go="7">블록 2</button><button class="ch" data-go="10">블록 3</button><button class="ch" data-go="15">내 주제 · 정리</button>
+  <span class="sp"></span>
+  <button id="prev" type="button" aria-label="이전 장">◀ 이전</button><span id="pg"></span><button id="next" type="button" aria-label="다음 장">다음 ▶</button><button id="full" type="button">전체 화면</button>
+</nav>
+</main>
+
+<script src="assets/config.js"></script>
+<script>
+{
+const S=[...document.querySelectorAll('.sl')], CH=[...document.querySelectorAll('#nav .ch')];
+let cur=0;
+function go(i){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  const c=S[cur].dataset.c;
+  CH.forEach(b=>b.classList.toggle('on',S[+b.dataset.go].dataset.c===c));
+  document.getElementById('pg').textContent=(cur+1)+' / '+S.length;
+  if(location.hash!=='#p'+(cur+1)) history.replaceState(null,'','#p'+(cur+1));
+  document.dispatchEvent(new CustomEvent('slidechange',{detail:{i:cur,c}}));
+}
+window.Deck={go,current:()=>cur};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  const t=e.target;
+  if(t.closest&&t.closest('input,select,textarea'))return;
+  if(t.isContentEditable)return;
+  const k=e.key;
+  if(t.closest&&t.closest('button')&&(k===' '||k==='Enter'))return;
+  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0); else if(k==='End')go(S.length-1);
+});
+const fromHash=()=>{const m=/^#p(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash()));
+
+document.querySelectorAll('.rv').forEach(b=>b.addEventListener('click',()=>{
+  const a=b.parentElement.querySelector('.ans'); b.dataset.t=b.dataset.t||b.textContent; a.hidden=!a.hidden; b.textContent=a.hidden?b.dataset.t:'숨기기';
+}));
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+  const el=document.getElementById(b.dataset.for), t=el.innerText, old=b.textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='복사됨';b.classList.add('done')}
+  catch(e){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택됨, Ctrl+C'}
+  setTimeout(()=>{b.textContent=old;b.classList.remove('done')},1800);
+}));
+document.querySelectorAll('.cq .row').forEach(r=>{
+  const box=r.querySelector('.opts'), fb=r.querySelector('.fb');
+  box.innerHTML=r.dataset.o.split('|').map(t=>`<button type="button"></button>`).join('');
+  [...box.children].forEach((b,i)=>{b.textContent=r.dataset.o.split('|')[i];b.addEventListener('click',()=>{
+    [...box.children].forEach(x=>x.classList.remove('ok','no'));
+    const ok=b.textContent===r.dataset.a; b.classList.add(ok?'ok':'no');
+    fb.textContent=ok?'정답!':'다시'; fb.style.color=ok?'#0a5f57':'#c8312b';
+  })});
+});
+const CC=window.CLASS_CONFIG||{};
+let base=CC.colabBase||'';
+if(!base&&/\.github\.io$/.test(location.hostname)){
+  const owner=location.hostname.split('.')[0], parts=location.pathname.split('/').filter(Boolean);
+  const repo=parts[0], dir=parts.slice(1,-1).map(encodeURIComponent).join('/');
+  base='https://colab.research.google.com/github/'+owner+'/'+repo+'/blob/main/'+(dir?dir+'/':'')+encodeURIComponent(CC.notebookDir||'ipynb·Colab')+'/';
+}
+document.querySelectorAll('a.colab').forEach(a=>{
+  if(base){a.href=base+encodeURIComponent(a.dataset.nb)}else{a.removeAttribute('href');a.textContent='패들렛의 노트북 링크를 여세요';a.style.background='#7b8794'}
+});
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+{const days=['월','화','수','목','금','토','일'],vals=[3,5,9,12,8,6,4],inp=$('s3q'),box=$('s3lst');
+ function idx(e){e=e.trim();let m;
+  if((m=/^\[\s*(-?\d+)\s*\]$/.exec(e))){let i=+m[1];if(i<0)i+=7;return (i>=0&&i<7)?{k:[i],one:true}:{err:'IndexError: list index out of range'};}
+  if((m=/^\[\s*(-?\d*)\s*:\s*(-?\d*)\s*(?::\s*(-?\d+)\s*)?\]$/.exec(e))){const st=m[3]?+m[3]:1;if(st===0)return{err:'ValueError: slice step cannot be zero'};
+   let a=m[1]===''?(st>0?0:6):+m[1],b=m[2]===''?(st>0?7:-8):+m[2];
+   const n=x=>x<0?Math.max(x+7,st>0?0:-1):Math.min(x,st>0?7:6);
+   a=n(a);b=m[2]===''?(st>0?7:-1):n(b);const k=[];
+   if(st>0)for(let i=a;i<b;i+=st)k.push(i);else for(let i=a;i>b;i+=st)k.push(i);return{k,one:false};}
+  return{err:'예: [0]  [-1]  [1:4]  [:3]  [::2]'};}
+ function draw(){const r=idx(inp.value);
+  box.innerHTML=vals.map((v,i)=>`<div class="${r.k&&r.k.includes(i)?'on':''}"><small>[${i}] [${i-7}]</small><div class="v">${v}</div><small>${days[i]}</small></div>`).join('');
+  $('s3res').textContent=r.err?r.err:(r.one?String(vals[r.k[0]]):'['+r.k.map(i=>vals[i]).join(', ')+']');
+  $('s3res').style.color=r.err?'#c8312b':'';}
+ inp.addEventListener('input',draw);
+ document.querySelectorAll('#s3ex button').forEach(b=>b.addEventListener('click',()=>{inp.value=b.textContent;draw()}));draw();}
+
+
+{const t=[3,5,9,12,8,6,4],cut=$('s3cut');
+ function draw(){const c=+cut.value;$('s3cv').textContent=c;let n=0;
+  $('s3bars').innerHTML=t.map((v,i)=>{const ok=v>=c;if(ok)n++;return `<div class="b"><span>${'월화수목금토일'[i]} · ${v}도</span><i style="width:${v/12*100}%;background:${ok?'var(--teal)':'#cfd6e2'}"></i><b>${ok?'+1':''}</b></div>`}).join('');
+  $('s3cnt').textContent=n+'일';$('s3cc').textContent=`if t >= ${c}:  → warm = ${n}`;}
+ cut.addEventListener('input',draw);draw();}
+
+go(fromHash());
+}
+</script>
+<script src="assets/classroom.js"></script>
+<script>
+Classroom.start({
+  session: "s3",
+  blocks: { "1": "도입", "2": "블록 1 · 리스트", "3": "블록 2 · 리스트와 for", "4": "블록 3 · 딕셔너리", "5": "내 주제 · 정리" },
+  go: i => Deck.go(i),
+  current: () => Deck.current()
+});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

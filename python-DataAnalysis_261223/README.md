@@ -9,7 +9,10 @@
 | 파일 | 하는 일 |
 |---|---|
 | `index.html` | 차시 목록(홈). 학생에게 이 주소를 알려 줍니다. |
-| `s1.html` | 1차시 웹 슬라이드 |
+| `s1.html` ~ `s9.html` | 1~9차시 웹 슬라이드 |
+| `assets/lesson.css` | 2~9차시 공용 디자인 |
+| `ipynb·Colab/` | 차시별 실습 노트북 + 포트폴리오 노트북 |
+| `data/` | 4~9차시 연습용 가상 데이터 CSV 4개 |
 | `assets/config.js` | 수업 이름과 Firebase 연결 값 (4단계에서 채움) |
 | `assets/classroom.js`, `assets/classroom.css` | 잠금 · 교사 메뉴 · 편집 기능 (모든 차시 공용) |
 | `database.rules.json` | Firebase 보안 규칙 (2단계, 5단계에서 붙여 넣음) |
@@ -83,6 +86,31 @@ firebase: {
 - Firebase 무료 플랜은 동시 접속 100명까지입니다. 한 반 수업에는 충분합니다.
 - 학교 인터넷에서 `gstatic.com`이나 `firebasedatabase.app`가 막혀 있으면 잠금 서버에 연결하지 못합니다. 이때는 수업이 멈추지 않도록 모든 블록이 열린 채로 보이고, 화면에 '잠금 서버 연결 안 됨'이 표시됩니다. 첫 수업 전에 학교 PC로 한 번 확인해 주세요.
 - 잠금은 진도를 맞추는 장치입니다. 개발자 도구로 페이지 소스를 보면 내용이 보이므로, 시험 문제처럼 숨겨야 하는 내용은 넣지 않습니다.
+
+## 실습 노트북 Colab 버튼
+
+2~9차시 표지의 **Colab에서 열기** 버튼은 GitHub Pages 주소를 보고 저장소의 `ipynb·Colab/` 폴더 노트북 주소를 스스로 만듭니다. (기본 브랜치 `main` 기준)
+폴더 이름이나 브랜치가 다르면 `assets/config.js`에 한 줄을 넣습니다.
+
+```js
+window.CLASS_CONFIG = {
+  courseId: "python-2026",
+  colabBase: "https://colab.research.google.com/github/아이디/저장소/blob/main/폴더/ipynb%C2%B7Colab/",
+  firebase: { ... }
+};
+```
+
+## 실습 데이터 (data 폴더)
+
+| 파일 | 내용 | 쓰는 차시 |
+|---|---|---|
+| `D1_incheon_pm_monthly_practice.csv` | 인천 5개 구 월별 PM10 · PM2.5 (2023-01~2024-12, 빈칸 포함) | 4, 5, 6, 7, 9 |
+| `D2_incheon_population_practice.csv` | 인천 10개 군구 연도별 인구 (쉼표 문자열) | 5, 9 |
+| `D3_youth_survey_practice.csv` | 청소년 생활 설문 300명 (학년, 성별, 수면, 스마트폰, 아침, 스트레스) | 4, 6, 7, 8 |
+| `D4_incheon_weather_daily_practice.csv` | 인천 2024년 일별 기온 · 습도 · 강수량 | 5, 6, 7, 8 |
+
+모두 **연습용 가상 데이터**입니다. 노트북은 `https://raw.githubusercontent.com/nahacoding/Lesson/main/python-DataAnalysis_261223/data/` 에서 바로 불러오므로 학생이 파일을 올릴 필요가 없습니다.
+실제 공공데이터(에어코리아, KOSIS, 기상자료개방포털)로 바꾸려면 **같은 파일 이름 · 같은 열 이름**으로 저장해 덮어쓰면 노트북을 고치지 않아도 됩니다. 열 이름이 다르면 노트북의 해당 열 이름도 함께 바꿉니다.
 
 ## 다음 차시를 추가할 때
 

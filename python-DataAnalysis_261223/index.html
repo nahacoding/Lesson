@@ -48,16 +48,16 @@ footer{color:var(--mut);font-size:13px;text-align:center;padding:0 20px 40px}
 const P=[
  {t:'1단계 · 파이썬 기초',s:'질문 만들기와 기본 문법',k:'#1f8a4d',L:[
   {n:1,b:'파이썬 시작: 출력과 변수',d:'print, 변수, 자료형, input, 산술 연산자',u:'s1.html'},
-  {n:2,b:'조건문과 반복문',d:'비교·논리 연산자, if, for, while'},
-  {n:3,b:'리스트와 딕셔너리',d:'여러 값 다루기, 표의 출발점'}]},
+  {n:2,b:'조건문과 반복문',d:'비교·논리 연산자, if, for, while',u:'s2.html'},
+  {n:3,b:'리스트와 딕셔너리',d:'여러 값 다루기, 표의 출발점',u:'s3.html'}]},
  {t:'2단계 · 판다스로 다루기',s:'공공데이터 불러오기, 다듬기, 묶기',k:'#2f6bd9',L:[
-  {n:4,b:'판다스 시작',d:'CSV 불러오기, 탐색, 필터'},
-  {n:5,b:'데이터 다듬기',d:'빈칸, 열 정리, 새 열 만들기'},
-  {n:6,b:'데이터 묶고 요약하기',d:'value_counts, groupby, pivot_table'}]},
+  {n:4,b:'판다스 시작',d:'CSV 불러오기, 탐색, 필터',u:'s4.html'},
+  {n:5,b:'데이터 다듬기',d:'빈칸, 열 정리, 새 열 만들기',u:'s5.html'},
+  {n:6,b:'데이터 묶고 요약하기',d:'value_counts, groupby, pivot_table',u:'s6.html'}]},
  {t:'3단계 · 시각화와 해석',s:'그래프로 보고 말하기',k:'#7a4fc4',L:[
-  {n:7,b:'시각화 기초',d:'선·막대 그래프와 꾸미기'},
-  {n:8,b:'다양한 그래프',d:'원, 히스토그램, 산점도'},
-  {n:9,b:'해석과 마무리',d:'해석 문장, 한계, 추세선 맛보기'}]}];
+  {n:7,b:'시각화 기초',d:'선·막대 그래프와 꾸미기',u:'s7.html'},
+  {n:8,b:'다양한 그래프',d:'원, 히스토그램, 산점도',u:'s8.html'},
+  {n:9,b:'해석과 마무리',d:'해석 문장, 한계, 추세선 맛보기',u:'s9.html'}]}];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('list').innerHTML=P.map(p=>`<section class="ph"><h2>${esc(p.t)}<small>${esc(p.s)}</small></h2><div class="cards">${p.L.map(l=>l.u
  ?`<a class="c" style="--k:${p.k}" href="${l.u}"><small>${l.n}차시<em>열림</em></small><b>${esc(l.b)}</b><span>${esc(l.d)}</span></a>`
