@@ -9,10 +9,10 @@
 window.CLASS_CONFIG = {
   courseId: "python-2026",
   firebase: {
-    apiKey: "",
-    authDomain: "",
-    databaseURL: "",
-    projectId: "",
-    appId: ""
+    apiKey: "AIzaSyC6EojxY6HN4GSF62mHhv_eZasUhXU2mDA",
+    authDomain: "naha-c58b0.firebaseapp.com",
+    databaseURL:"https://naha-c58b0-default-rtdb.firebaseio.com",
+    projectId: "naha-c58b0",
+    appId: "1:306314746444:web:2710a3c01434d66db5b2e9"
   }
 };
