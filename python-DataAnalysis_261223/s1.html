@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1차시 파이썬 시작: 출력과 변수</title>
+<meta name="claude:search" content="고등학생 대상 파이썬 데이터 분석 수업 1차시 웹 슬라이드 교안입니다. print, 변수와 자료형, input과 산술 연산자를 한 장씩 넘기며 배우고, 결과 맞히기와 연산자 실험실 같은 클릭형 실습이 있습니다. 선생님이 블록별로 잠금을 켜고 끄거나 슬라이드 글자를 고칠 수 있는 교사 메뉴가 있습니다.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="assets/classroom.css">
+<style>
+:root{color-scheme:light;--navy:#173b2c;--blue:#1f8a4d;--soft:#e7f5ec;--teal:#2f6bd9;--tsoft:#e9f0fc;--amber:#7a4fc4;--asoft:#f3eefc;--red:#c8312b;--rsoft:#fdecea;--ink:#1f2430;--mut:#556079;--line:#dbe2ee;--code:#10241a}
+*{box-sizing:border-box}
+html{font-size:min(1.25vw,2.2222vh)}
+body{margin:0;height:100vh;overflow:hidden;background:#0a1220;color:var(--ink);font-family:Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;word-break:keep-all;line-height:1.5;-webkit-font-smoothing:antialiased}
+#stage{position:absolute;left:50%;top:50%;width:80rem;height:45rem;transform:translate(-50%,-50%);background:#fff;overflow:hidden}
+.sl{display:none;position:absolute;inset:0 0 2.75rem 0;padding:5.2rem 4rem 1.6rem;flex-direction:column;background:#fff}
+.sl.on{display:flex}
+h1,h2,h3,p,ul,ol,table,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+h2{font-size:2.4rem;line-height:1.25;font-weight:800;color:var(--navy);letter-spacing:-.02em}
+h3{font-size:1.6rem;line-height:1.35;font-weight:700;color:var(--navy)}
+.lead{font-size:1.4rem;color:var(--mut);margin-top:.5rem}
+.body{flex:1;min-height:0;margin-top:1.6rem}
+p,li,td,th{font-size:1.36rem}
+small,.cap{font-size:1.1rem;color:var(--mut)}
+.g{display:grid;gap:1.75rem}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:.2rem solid #ff9f1c;outline-offset:.1rem}
+code,.mono{font-family:"JetBrains Mono","D2Coding",Consolas,monospace}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="stage">
+
+<style>
+.top{position:absolute;left:4rem;right:4rem;top:0;height:3.6rem;display:flex;align-items:center;justify-content:space-between;border-bottom:.14rem solid #b9c0cc;z-index:2}
+.top p{font-size:1.1rem;font-weight:600;color:#4a5264}
+.top .chip{font-size:1rem;font-weight:700;color:var(--blue);background:var(--soft);padding:.25rem .9rem;border-radius:99rem}
+.k{font-size:1.25rem;font-weight:700;color:var(--blue)}
+#cover{padding:3.6rem 4rem 0;display:none;grid-template-columns:1fr 30rem;gap:3rem}
+#cover.on{display:grid}
+#cover .ct{display:flex;flex-direction:column;justify-content:center;gap:1.2rem;padding-bottom:2rem}
+#cover h1{font-size:3.4rem;line-height:1.2;font-weight:800;color:var(--navy);letter-spacing:-.03em}
+#cover .sub{font-size:1.5rem;color:var(--mut)}
+#cover .need{margin-top:1rem;background:var(--soft);border-radius:1rem;padding:1.3rem 1.5rem;display:grid;gap:.4rem}
+#cover .need b{font-size:1.3rem;color:var(--navy)}
+#cover .need span{font-size:1.15rem;color:var(--mut)}
+.toc{display:flex;flex-direction:column;justify-content:center;padding-bottom:2rem}
+.toc h2{font-size:1.6rem;border-bottom:.14rem solid var(--navy);padding-bottom:.5rem}
+.toc button{display:grid;grid-template-columns:3rem 1fr auto;align-items:center;gap:.6rem;width:100%;text-align:left;border:0;border-bottom:.08rem solid var(--line);background:none;padding:.75rem .3rem}
+.toc button:hover{background:var(--soft)}
+.toc i{font-style:normal;font-size:1.6rem;font-weight:800}
+.toc b{display:block;font-size:1.3rem;color:var(--navy)}
+.toc small{font-size:1rem}
+.toc em{font-style:normal;font-size:1.05rem;color:var(--mut)}
+</style>
+<div class="top"><p>파이썬 데이터 분석으로 만드는 나의 포트폴리오 · 1단계 파이썬 기초</p><span class="chip">1 / 9차시</span></div>
+
+<section class="sl" id="cover" data-c="0">
+  <div class="ct">
+    <p class="k">해성여자고등학교 · 파이썬 데이터 분석</p>
+    <h1>1차시<br>파이썬 시작: 출력과 변수</h1>
+    <p class="sub">print · 변수 · 자료형 · input · 산술 연산자</p>
+    <div class="need"><b>준비물: 구글 계정, 노트북 두 개</b><span>패들렛에서 <b style="font-size:inherit">1차시 실습 노트북</b>과 <b style="font-size:inherit">포트폴리오 노트북</b> 링크를 엽니다.</span></div>
+  </div>
+  <div class="toc"><h2>목차</h2>
+    <button data-go="1"><i style="color:#7b8794">01</i><span><b>도입</b><small>9차시 지도, 오늘의 흐름, Colab 준비</small></span><em>2–4</em></button>
+    <button data-go="4"><i style="color:var(--blue)">02</i><span><b>블록 1 · print</b><small>출력, 주석, 문자열 연결과 반복</small></span><em>5–7</em></button>
+    <button data-go="7"><i style="color:var(--teal)">03</i><span><b>블록 2 · 변수와 자료형</b><small>이름표 상자, int · float · str · bool</small></span><em>8–9</em></button>
+    <button data-go="9"><i style="color:var(--amber)">04</i><span><b>블록 3 · input과 연산자</b><small>형변환, 연산자 실험실, 계산기 미션</small></span><em>10–14</em></button>
+    <button data-go="14"><i style="color:var(--red)">05</i><span><b>내 주제와 정리</b><small>질문 만들기, AI 프롬프트, 출구 퀴즈</small></span><em>15–18</em></button>
+  </div>
+</section>
+
+<style>
+.ph{border-top:.35rem solid var(--c);background:#fff;padding:1.2rem 0 0;display:flex;flex-direction:column;gap:.7rem}
+.ph .n{font-size:1.15rem;font-weight:800;color:var(--c)}
+.ph .pic{height:10rem;border-radius:.8rem;background:var(--cs);display:grid;place-items:center}
+.ph .pic svg{height:70%}
+.ph ul{display:grid;gap:.3rem}
+.ph li{font-size:1.2rem;color:var(--mut)}
+.ph li::before{content:"· ";color:var(--c);font-weight:800}
+.ph.now .pic{box-shadow:inset 0 0 0 .2rem var(--c)}
+.band{display:flex;align-items:center;gap:1.5rem;background:var(--navy);color:#fff;border-radius:.8rem;padding:1rem 1.6rem}
+.band b{font-size:1.35rem;white-space:nowrap}
+.band span{font-size:1.25rem;color:#cfe8d9}
+.band span b{color:#ffd27a;font-size:inherit}
+</style>
+<section class="sl" data-c="1">
+  <h2>9차시 동안 문법 → 데이터 다루기 → 그래프 순서로 갑니다</h2>
+  <div class="body" style="display:flex;flex-direction:column;gap:1.6rem">
+    <div class="g" style="grid-template-columns:repeat(3,1fr)">
+      <div class="ph now" style="--c:var(--blue);--cs:var(--soft)"><p class="n">1~3차시 · 오늘 시작</p><h3>파이썬 기초</h3>
+        <div class="pic"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="8" y="8" width="104" height="64" rx="8" fill="#173b2c"/><text x="20" y="34" font-family="monospace" font-size="12" fill="#ffd27a">print(</text><text x="62" y="34" font-family="monospace" font-size="12" fill="#9fe0d6">"Hi"</text><text x="94" y="34" font-family="monospace" font-size="12" fill="#ffd27a">)</text><rect x="20" y="46" width="50" height="6" rx="3" fill="#4f9a6c"/><rect x="20" y="58" width="30" height="6" rx="3" fill="#4f9a6c"/></svg></div>
+        <ul><li>출력, 변수, 자료형, 연산자</li><li>조건문, 반복문</li><li>리스트, 딕셔너리</li></ul></div>
+      <div class="ph" style="--c:var(--teal);--cs:var(--tsoft)"><p class="n">4~6차시</p><h3>판다스로 다루기</h3>
+        <div class="pic"><svg viewBox="0 0 120 80" aria-hidden="true"><rect x="10" y="8" width="100" height="64" rx="6" fill="#fff" stroke="#0f8a7e" stroke-width="2"/><path d="M10 24h100M10 40h100M10 56h100M44 8v64M78 8v64" stroke="#0f8a7e" stroke-width="1.5"/><rect x="11" y="9" width="98" height="14" fill="#0f8a7e" opacity=".25"/></svg></div>
+        <ul><li>CSV 불러오기, 탐색, 필터</li><li>빈칸 처리, 열 정리</li><li>묶어서 요약하기</li></ul></div>
+      <div class="ph" style="--c:var(--amber);--cs:var(--asoft)"><p class="n">7~9차시</p><h3>시각화와 해석</h3>
+        <div class="pic"><svg viewBox="0 0 120 80" aria-hidden="true"><path d="M14 70h96M14 70V10" stroke="#b86e00" stroke-width="2"/><rect x="24" y="44" width="14" height="26" fill="#f0b45a"/><rect x="46" y="30" width="14" height="40" fill="#f0b45a"/><rect x="68" y="20" width="14" height="50" fill="#b86e00"/><rect x="90" y="36" width="14" height="34" fill="#f0b45a"/></svg></div>
+        <ul><li>선 · 막대 · 원 · 산점도</li><li>해석 문장 쓰기</li><li>한계와 제안</li></ul></div>
+    </div>
+    <div class="band"><b>9차시 뒤 남는 것</b><span><b>실습 노트북</b> 문법 연습 기록 + <b>포트폴리오 노트북</b> 내 주제 9칸. 매 차시 마지막 10분에 포트폴리오를 한 칸씩 채웁니다.</span></div>
+  </div>
+</section>
+
+<style>
+.tl{display:flex;gap:.5rem;height:9rem}
+.tl div{border-radius:.8rem;padding:1rem 1.1rem;display:flex;flex-direction:column;justify-content:space-between;background:var(--b);color:var(--f)}
+.tl b{font-size:1.25rem}
+.tl span{font-size:1.15rem;line-height:1.35}
+.gl{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:2rem}
+.gl div{border-left:.3rem solid var(--blue);padding:.2rem 0 .2rem 1.1rem}
+.gl b{display:block;font-size:1.35rem;color:var(--navy)}
+.gl span{font-size:1.2rem;color:var(--mut)}
+</style>
+<section class="sl" data-c="1">
+  <h2>오늘 50분 중 30분은 직접 코드를 실행합니다</h2>
+  <p class="lead">블록마다 설명 3분 → 따라하기 3분 → 미션 4분. 먼저 끝나면 도전 과제로 넘어갑니다.</p>
+  <div class="body">
+    <div class="tl">
+      <div style="flex:5;--b:#eef1f6;--f:var(--navy)"><b>5분</b><span>Colab 준비</span></div>
+      <div style="flex:10;--b:var(--blue);--f:#fff"><b>10분 · 블록 1</b><span>print · 주석 · 문자열</span></div>
+      <div style="flex:10;--b:var(--teal);--f:#fff"><b>10분 · 블록 2</b><span>변수 · 자료형</span></div>
+      <div style="flex:10;--b:var(--amber);--f:#fff"><b>10분 · 블록 3</b><span>input · 형변환 · 연산자</span></div>
+      <div style="flex:10;--b:var(--rsoft);--f:var(--red)"><b>10분 · 내 주제</b><span>질문 후보 3개</span></div>
+      <div style="flex:5;--b:#eef1f6;--f:var(--navy)"><b>5분</b><span>출구 퀴즈</span></div>
+    </div>
+    <div class="gl">
+      <div><b>화면에 보여 주기</b><span>print로 원하는 모양을 출력한다</span></div>
+      <div style="border-color:var(--teal)"><b>값을 저장하기</b><span>변수에 값을 넣고 자료형을 구별한다</span></div>
+      <div style="border-color:var(--amber)"><b>입력받아 계산하기</b><span>input 값을 바꿔 연산자로 계산한다</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:1.8rem}
+.three>div{border-top:.3rem solid var(--navy);padding-top:1rem;display:flex;flex-direction:column;gap:.9rem}
+.three .pic{height:11rem;border-radius:.8rem;background:#eef2f8;display:grid;place-items:center}
+.three .pic svg{height:65%}
+.three p{font-size:1.25rem;color:var(--mut)}
+.three p b{color:var(--ink)}
+.kbd{display:inline-block;border:.1rem solid #9aa6bb;border-bottom-width:.25rem;border-radius:.4rem;padding:0 .5rem;font-size:1.15rem;font-weight:700;background:#fff;color:var(--navy)}
+.warn{margin-top:1.6rem;background:var(--rsoft);border-radius:.8rem;padding:1rem 1.4rem;font-size:1.3rem;color:#7a1d18}
+</style>
+<section class="sl" data-c="1">
+  <h2>Colab 노트북 두 개를 열고 사본을 저장합니다</h2>
+  <div class="body">
+    <div class="three">
+      <div><h3>1. 링크 열기</h3><div class="pic"><svg viewBox="0 0 100 70" aria-hidden="true"><rect x="10" y="8" width="80" height="54" rx="6" fill="#fff" stroke="#173b2c" stroke-width="2.5"/><rect x="18" y="18" width="30" height="16" rx="3" fill="#1f8a4d"/><rect x="52" y="18" width="30" height="16" rx="3" fill="#0f8a7e"/><rect x="18" y="40" width="64" height="5" rx="2" fill="#c3cde0"/><rect x="18" y="50" width="44" height="5" rx="2" fill="#c3cde0"/></svg></div><p>패들렛에서 <b>1차시 실습 노트북</b>과 <b>포트폴리오 노트북</b>을 엽니다.</p></div>
+      <div><h3>2. 사본 저장</h3><div class="pic"><svg viewBox="0 0 100 70" aria-hidden="true"><path d="M30 10h32l12 12v38H30z" fill="#fff" stroke="#173b2c" stroke-width="2.5"/><path d="M22 18v50h44" fill="none" stroke="#173b2c" stroke-width="2.5" opacity=".4"/><path d="M52 34v18M44 44l8 8 8-8" fill="none" stroke="#c8312b" stroke-width="3" stroke-linecap="round"/></svg></div><p><b>파일 → 드라이브에 사본 저장</b>. 두 노트북 모두 합니다.</p></div>
+      <div><h3>3. 셀 실행</h3><div class="pic"><svg viewBox="0 0 100 70" aria-hidden="true"><rect x="10" y="20" width="80" height="30" rx="5" fill="#10192b"/><circle cx="24" cy="35" r="8" fill="#fff"/><path d="M21 30l8 5-8 5z" fill="#10192b"/><rect x="38" y="31" width="40" height="7" rx="3" fill="#ffd27a"/></svg></div><p>셀을 누르고 <span class="kbd">Shift</span> + <span class="kbd">Enter</span>. 미션 셀은 <b>____</b>를 채워 실행합니다.</p></div>
+    </div>
+    <p class="warn"><b>사본을 저장하지 않으면 오늘 작업이 남지 않습니다.</b> 파일 이름 앞에 '사본'이 붙었는지 확인하세요.</p>
+  </div>
+</section>
+
+<style>
+.codebox{background:var(--code);border-radius:.9rem;overflow:hidden;display:flex;flex-direction:column}
+.codebox .hd{display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem;background:#1c3a2a;color:#b7c2d8;font-size:1.05rem;font-weight:600}
+.codebox pre{margin:0;padding:1.2rem 1.5rem;font-family:"JetBrains Mono","D2Coding",Consolas,monospace;font-size:1.3rem;line-height:1.65;color:#e6ebf5;white-space:pre-wrap;overflow:auto}
+.codebox .c{color:#7f8ba3}.codebox .s{color:#ffd27a;display:inline}.codebox .f{color:#8fd0ff}.codebox .bl{color:#ff9f8a;font-weight:700}
+.cp{border:0;background:#fff;color:var(--navy);font-size:1rem;font-weight:700;padding:.35rem .9rem;border-radius:.4rem}
+.cp.done{background:#9fe0d6}
+.outbox{border:.12rem dashed #9aa6bb;border-radius:.9rem;padding:1.1rem 1.4rem;background:#fafbfd}
+.outbox p{font-family:"JetBrains Mono","D2Coding",Consolas,monospace;font-size:1.25rem;line-height:1.65;white-space:pre}
+.lab{font-size:1.1rem;font-weight:700;color:var(--blue);margin-bottom:.5rem}
+.pts{display:grid;gap:1rem}
+.pts li{display:grid;grid-template-columns:2.2rem 1fr;gap:.8rem;align-items:start}
+.pts .num{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--c,var(--blue));color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.15rem}
+.pts p{font-size:1.25rem}
+.pts p b{color:var(--navy)}
+.pts code{background:#eef1f6;border-radius:.3rem;padding:0 .35rem;font-size:1.15rem;color:var(--navy)}
+</style>
+<section class="sl" data-c="2">
+  <h2>print는 괄호 안의 내용을 화면에 보여 줍니다</h2>
+  <div class="g body" style="grid-template-columns:1.35fr .75fr .8fr;gap:1.4rem;align-items:start">
+    <div><p class="lab">코드 · 따라하기 셀</p><div class="codebox"><pre><span class="f">print</span>(<span class="s">"안녕하세요!"</span>)
+<span class="f">print</span>(<span class="s">"저는"</span>, <span class="s">"파이썬"</span>, <span class="s">"초보입니다"</span>)
+<span class="c"># 이 줄은 주석이라 실행되지 않아요</span>
+<span class="f">print</span>(<span class="s">"인천"</span> + <span class="s">"송도"</span>)
+<span class="f">print</span>(<span class="s">"="</span> * 30)
+<span class="f">print</span>(<span class="s">"첫째 줄\n둘째 줄"</span>)</pre></div></div>
+    <div><p class="lab">실행 결과</p><div class="outbox"><p>안녕하세요!
+저는 파이썬 초보입니다
+인천송도
+==============…
+첫째 줄
+둘째 줄</p></div></div>
+    <ul class="pts">
+      <li><span class="num">1</span><p><b>쉼표 <code>,</code></b><br>한 칸 띄어서 이어 출력</p></li>
+      <li><span class="num">2</span><p><b>주석 <code>#</code></b><br>사람을 위한 메모, 실행 안 됨</p></li>
+      <li><span class="num">3</span><p><b>더하기 <code>+</code> · 곱하기 <code>*</code></b><br>문자열을 붙이고, 반복</p></li>
+      <li><span class="num">4</span><p><b>줄 바꿈 <code>\n</code></b><br>문자열 안에서 다음 줄로</p></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.qz{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.qz>div{border:.12rem solid var(--line);border-radius:.9rem;padding:1.3rem;display:flex;flex-direction:column;gap:1rem}
+.qz .q{font-family:"JetBrains Mono","D2Coding",Consolas,monospace;font-size:1.3rem;background:var(--code);color:#e6ebf5;border-radius:.6rem;padding:.9rem 1rem;white-space:pre}
+.rv{border:.12rem solid var(--blue);background:#fff;color:var(--blue);font-weight:700;font-size:1.15rem;border-radius:.5rem;padding:.5rem 1rem;align-self:flex-start}
+.ans{font-family:"JetBrains Mono","D2Coding",Consolas,monospace;font-size:1.3rem;background:var(--soft);border-radius:.6rem;padding:.8rem 1rem;white-space:pre;color:var(--navy)}
+.ans[hidden]{display:none}
+.why{font-size:1.15rem;color:var(--mut)}
+</style>
+<section class="sl" data-c="2">
+  <h2>실행하기 전에 결과를 먼저 맞혀 봅니다</h2>
+  <p class="lead">짝과 답을 말해 본 뒤 [결과 보기]를 누릅니다.</p>
+  <div class="body qz">
+    <div><p class="q">print("파이썬", "데이터")</p><button class="rv" type="button">결과 보기</button><div class="ans" hidden>파이썬 데이터</div><p class="why">쉼표는 한 칸 띄웁니다.</p></div>
+    <div><p class="q">print("파이썬" + "데이터")</p><button class="rv" type="button">결과 보기</button><div class="ans" hidden>파이썬데이터</div><p class="why">더하기는 빈칸 없이 붙입니다.</p></div>
+    <div><p class="q">print("하" * 3 + "!")</p><button class="rv" type="button">결과 보기</button><div class="ans" hidden>하하하!</div><p class="why">곱하기가 먼저, 그다음 더하기입니다.</p></div>
+  </div>
+</section>
+
+<style>
+.ms{display:grid;grid-template-columns:1fr 1fr;gap:1.8rem;align-items:start}
+.tag{display:inline-block;font-size:1.05rem;font-weight:800;color:#fff;background:var(--c,var(--blue));border-radius:99rem;padding:.15rem .8rem;margin-right:.5rem}
+.tip{margin-top:1.2rem;font-size:1.25rem;color:var(--mut)}
+.tip b{color:var(--navy)}
+</style>
+<section class="sl" data-c="2">
+  <h2>미션 1: 나만의 자기소개 카드를 출력합니다</h2>
+  <div class="body ms">
+    <div><p class="lab">이렇게 나오게</p><div class="outbox"><p>==============================
+ 별명: 데이터탐험가
+ 좋아하는 것: 고양이, 떡볶이
+ 요즘 관심 있는 문제: 등굣길 미세먼지
+==============================</p></div>
+      <p class="tip"><span class="tag">4분</span>실명 대신 <b>별명</b>을 써도 됩니다. 마지막 줄 '관심 있는 문제'는 오늘 끝에 다시 씁니다.</p></div>
+    <div><p class="lab">빈칸 채우기 · 미션 1 셀</p><div class="codebox"><div class="hd"><span>실습 노트북 블록 1</span><button class="cp" type="button" data-for="m1">코드 복사</button></div><pre id="m1"><span class="f">print</span>(<span class="s">"="</span> * <span class="bl">____</span>)
+<span class="f">print</span>(<span class="s">" 별명:"</span>, <span class="s">"<span class="bl">____</span>"</span>)
+<span class="f">print</span>(<span class="s">" 좋아하는 것:"</span>, <span class="s">"<span class="bl">____</span>"</span>)
+<span class="f">print</span>(<span class="s">" 요즘 관심 있는 문제:"</span>, <span class="s">"<span class="bl">____</span>"</span>)
+<span class="f">print</span>(<span class="s">"="</span> * <span class="bl">____</span>)</pre></div></div>
+  </div>
+</section>
+
+<style>
+.boxes{display:grid;grid-template-columns:repeat(2,1fr);gap:1.3rem 1.6rem}
+.bx{display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.bx .lid{font-family:"JetBrains Mono",Consolas,monospace;font-size:1.2rem;font-weight:700;color:#fff;background:var(--c);border-radius:.4rem .4rem 0 0;padding:.2rem 1rem}
+.bx .bd{width:100%;height:5.2rem;border:.2rem solid var(--c);border-radius:.3rem .3rem .9rem .9rem;background:var(--cs);display:grid;place-items:center;font-family:"JetBrains Mono",Consolas,monospace;font-size:1.6rem;font-weight:700;color:var(--navy)}
+.bx small{font-size:1.05rem;font-weight:700;color:var(--c)}
+.tt{width:100%;border-collapse:collapse}
+.tt th{font-size:1.05rem;color:var(--mut);text-align:left;padding:.45rem .6rem;border-bottom:.14rem solid var(--navy)}
+.tt td{font-size:1.25rem;padding:.6rem;border-bottom:.08rem solid var(--line)}
+.tt td:first-child{font-family:"JetBrains Mono",Consolas,monospace;font-weight:700}
+</style>
+<section class="sl" data-c="3">
+  <h2>변수는 값에 이름표를 붙여 담아 두는 상자입니다</h2>
+  <div class="g body" style="grid-template-columns:1.05fr 1fr;gap:2.4rem">
+    <div class="boxes">
+      <div class="bx" style="--c:#1f8a4d;--cs:#e7f5ec"><span class="lid">sleep</span><div class="bd">6.5</div><small>float · 잔 시간</small></div>
+      <div class="bx" style="--c:#0f8a7e;--cs:#e4f4f1"><span class="lid">steps</span><div class="bd">7200</div><small>int · 걸음 수</small></div>
+      <div class="bx" style="--c:#b86e00;--cs:#fff4e0"><span class="lid">transport</span><div class="bd">"버스"</div><small>str · 등교 방법</small></div>
+      <div class="bx" style="--c:#8a3fb8;--cs:#f3eafa"><span class="lid">is_rainy</span><div class="bd">False</div><small>bool · 비가 오나?</small></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1.2rem">
+      <div class="codebox"><pre>sleep = 6.5
+steps = 7200
+steps = steps + 1000  <span class="c"># 8200</span>
+<span class="f">print</span>(type(sleep))     <span class="c"># float</span></pre></div>
+      <table class="tt"><tr><th>자료형</th><th>뜻</th><th>예</th></tr>
+        <tr><td style="color:#0f8a7e">int</td><td>정수</td><td>7200</td></tr>
+        <tr><td style="color:#1f8a4d">float</td><td>실수</td><td>6.5</td></tr>
+        <tr><td style="color:#b86e00">str</td><td>문자열(따옴표)</td><td>"버스"</td></tr>
+        <tr><td style="color:#8a3fb8">bool</td><td>참/거짓</td><td>True, False</td></tr></table>
+      <p style="font-size:1.2rem;color:var(--mut)"><b style="color:var(--navy)">=</b>는 '같다'가 아니라 <b style="color:var(--navy)">오른쪽 값을 왼쪽 상자에 넣기</b>입니다.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.tq{display:grid;gap:.9rem}
+.tq .row{display:grid;grid-template-columns:11rem 1fr 6rem;gap:1rem;align-items:center;border-bottom:.08rem solid var(--line);padding-bottom:.8rem}
+.tq code{font-size:1.3rem;font-weight:700;color:var(--navy)}
+.tq .opts{display:flex;gap:.5rem}
+.tq .opts button{border:.12rem solid var(--line);background:#fff;border-radius:.5rem;padding:.35rem .9rem;font-size:1.15rem;font-family:"JetBrains Mono",Consolas,monospace}
+.tq .opts button.ok{background:var(--tsoft);border-color:var(--teal);color:#0a5f57;font-weight:700}
+.tq .opts button.no{background:var(--rsoft);border-color:var(--red);color:var(--red)}
+.tq .fb{font-size:1.15rem;font-weight:700}
+.m2{background:var(--asoft);border-radius:.9rem;padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:.8rem}
+.m2 li{font-size:1.25rem}
+.m2 li b{font-family:"JetBrains Mono",Consolas,monospace;color:var(--amber);display:inline-block;width:4.5rem}
+</style>
+<section class="sl" data-c="3">
+  <h2>자료형을 맞히고, 내 하루를 변수에 담습니다</h2>
+  <div class="g body" style="grid-template-columns:1.25fr .9fr;gap:2.2rem">
+    <div><p class="lab"><span class="tag">미션 2-1</span>type()의 결과를 골라 보세요</p>
+      <div class="tq" id="tq">
+        <div class="row" data-a="int"><code>type(3)</code><div class="opts"></div><span class="fb"></span></div>
+        <div class="row" data-a="float"><code>type(3.0)</code><div class="opts"></div><span class="fb"></span></div>
+        <div class="row" data-a="str"><code>type("3")</code><div class="opts"></div><span class="fb"></span></div>
+        <div class="row" data-a="bool"><code>type(3 > 2)</code><div class="opts"></div><span class="fb"></span></div>
+      </div></div>
+    <div class="m2"><p class="lab" style="color:var(--amber)"><span class="tag" style="--c:var(--amber)">미션 2-2</span>내 하루 기록</p>
+      <p style="font-size:1.25rem">자료형 네 가지를 하나씩 쓴 변수를 만들고 <b>type()</b>으로 확인합니다.</p>
+      <ul style="display:grid;gap:.5rem"><li><b>int</b>오늘 마신 물(잔)</li><li><b>float</b>등교 시간(시간)</li><li><b>str</b>오늘 점심 메뉴</li><li><b>bool</b>숙제를 다 했나?</li></ul>
+      <p style="font-size:1.15rem;color:var(--mut)">변수 이름은 영어로: water, commute, lunch, homework_done</p></div>
+  </div>
+</section>
+
+<style>
+.flow{display:flex;align-items:center;gap:1rem}
+.flow .st{flex:1;border-radius:.9rem;padding:1.1rem 1rem;text-align:center;background:var(--cs);border:.15rem solid var(--c)}
+.flow .st b{display:block;font-size:1.15rem;color:var(--c)}
+.flow .st code{font-size:1.7rem;font-weight:700;color:var(--navy)}
+.flow .st small{display:block;font-size:1.05rem}
+.flow .ar{font-size:2rem;color:#9aa6bb;font-weight:800}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:2rem}
+.vs>div{border-radius:.9rem;padding:1.3rem 1.5rem;display:grid;grid-template-columns:1fr auto;align-items:center;gap:.4rem 1rem}
+.vs code{font-size:1.6rem;font-weight:700}
+.vs .r{font-family:"JetBrains Mono",Consolas,monospace;font-size:2rem;font-weight:800}
+.vs small{grid-column:1/-1;font-size:1.15rem}
+</style>
+<section class="sl" data-c="4">
+  <h2>input으로 받은 값은 숫자를 넣어도 문자열입니다</h2>
+  <p class="lead">계산하려면 int()나 float()로 바꿉니다. 이것을 형변환이라고 합니다.</p>
+  <div class="body">
+    <div class="flow">
+      <div class="st" style="--c:#556079;--cs:#f1f3f7"><b>키보드로 입력</b><code>3</code><small>사용자가 누른 키</small></div><span class="ar">→</span>
+      <div class="st" style="--c:#b86e00;--cs:#fff4e0"><b>input()이 돌려준 값</b><code>"3"</code><small>str, 문자열</small></div><span class="ar">→</span>
+      <div class="st" style="--c:#0f8a7e;--cs:#e4f4f1"><b>int()로 바꾸면</b><code>3</code><small>int, 정수</small></div><span class="ar">→</span>
+      <div class="st" style="--c:#1f8a4d;--cs:#e7f5ec"><b>계산 가능</b><code>3 + 4</code><small>결과 7</small></div>
+    </div>
+    <div class="vs">
+      <div style="background:#fff4e0"><code>"3" + "4"</code><span class="r" style="color:#b86e00">"34"</span><small>문자열끼리 더하면 이어 붙입니다.</small></div>
+      <div style="background:#e4f4f1"><code>3 + 4</code><span class="r" style="color:#0f8a7e">7</span><small>숫자끼리 더하면 계산합니다. <b>"3" + 4</b>는 TypeError.</small></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.lab2{display:grid;grid-template-columns:22rem 1fr;gap:2.4rem}
+.ctl{background:var(--soft);border-radius:.9rem;padding:1.5rem;display:flex;flex-direction:column;gap:1.1rem}
+.ctl label{display:grid;gap:.4rem;font-size:1.2rem;font-weight:700;color:var(--navy)}
+.ctl .in{display:flex;gap:.5rem}
+.ctl input{width:100%;font:inherit;font-size:1.8rem;font-weight:800;text-align:center;border:.12rem solid #a9d8bb;border-radius:.6rem;padding:.3rem;font-family:"JetBrains Mono",Consolas,monospace;color:var(--navy)}
+.ctl .in button{border:.12rem solid #a9d8bb;background:#fff;border-radius:.6rem;font-size:1.6rem;width:3.4rem;font-weight:800;color:var(--blue)}
+.ops{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem}
+.op{border:.12rem solid var(--line);border-radius:.8rem;padding:.8rem 1rem}
+.op code{display:block;font-size:1.2rem;color:var(--mut)}
+.op b{display:block;font-family:"JetBrains Mono",Consolas,monospace;font-size:1.9rem;color:var(--navy);overflow-wrap:anywhere;line-height:1.2;margin:.2rem 0}
+.op small{font-size:1.05rem}
+.op.hi{border-color:var(--amber);background:var(--asoft)}
+</style>
+<section class="sl" data-c="4">
+  <h2>연산자 실험실: 숫자를 바꾸며 결과를 확인합니다</h2>
+  <div class="body lab2">
+    <div class="ctl">
+      <label for="na">a<span class="in"><button type="button" data-d="na,-1" aria-label="a 1 줄이기">−</button><input id="na" type="number" value="17" inputmode="numeric"><button type="button" data-d="na,1" aria-label="a 1 늘리기">+</button></span></label>
+      <label for="nb">b<span class="in"><button type="button" data-d="nb,-1" aria-label="b 1 줄이기">−</button><input id="nb" type="number" value="5" inputmode="numeric"><button type="button" data-d="nb,1" aria-label="b 1 늘리기">+</button></span></label>
+      <p style="font-size:1.15rem;color:var(--mut)">몫 <b>//</b>과 나머지 <b>%</b>는 미션 3-2 시간 변환기에 씁니다. 135와 60을 넣어 보세요.</p>
+    </div>
+    <div class="ops" id="ops"></div>
+  </div>
+</section>
+
+<section class="sl" data-c="4">
+  <h2>따라하기: 용돈 계산기, 미션 3: 계산기 두 개</h2>
+  <div class="g body" style="grid-template-columns:repeat(3,1fr);gap:1.4rem;align-items:start">
+    <div><p class="lab">🔁 따라하기 · 용돈 계산기</p><div class="codebox"><div class="hd"><span>숫자를 입력해 보세요</span><button class="cp" type="button" data-for="c1">복사</button></div><pre id="c1" style="font-size:.95rem;padding:1.1rem 1.1rem">money = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"용돈? "</span>))
+snack = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"간식비? "</span>))
+bus = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"교통비? "</span>))
+
+left = money - snack - bus
+<span class="f">print</span>(<span class="s">"남은 돈:"</span>, left, <span class="s">"원"</span>)</pre></div>
+      <p class="tip"><b>int()</b>를 지우면 어떤 오류가 날까요?</p></div>
+    <div><p class="lab" style="color:var(--amber)"><span class="tag" style="--c:var(--amber)">미션 3-1</span>하루 평균 지출</p><div class="codebox"><div class="hd"><span>소수점 첫째 자리까지</span><button class="cp" type="button" data-for="c2">복사</button></div><pre id="c2" style="font-size:.95rem;padding:1.1rem 1.1rem">week_spend = <span class="bl">____</span>(<span class="f">input</span>(<span class="s">"지출? "</span>))
+daily = week_spend / <span class="bl">____</span>
+<span class="f">print</span>(<span class="s">"하루 평균"</span>, <span class="f">round</span>(daily, <span class="bl">____</span>))</pre></div>
+      <p class="tip">힌트: <b>round(값, 1)</b></p></div>
+    <div><p class="lab" style="color:var(--amber)"><span class="tag" style="--c:var(--amber)">미션 3-2</span>시간 변환기</p><div class="codebox"><div class="hd"><span>135 → 2 시간 15 분</span><button class="cp" type="button" data-for="c3">복사</button></div><pre id="c3" style="font-size:.95rem;padding:1.1rem 1.1rem">total = <span class="f">int</span>(<span class="f">input</span>(<span class="s">"몇 분? "</span>))
+hours = total <span class="bl">____</span> 60
+minutes = total <span class="bl">____</span> 60
+<span class="f">print</span>(hours, <span class="s">"시간"</span>, minutes, <span class="s">"분"</span>)</pre></div>
+      <p class="tip">힌트: 몫과 나머지</p></div>
+  </div>
+</section>
+
+<style>
+.err{display:grid;gap:0}
+.err .r{display:grid;grid-template-columns:15rem 1.2fr 1fr;gap:1.6rem;align-items:start;padding:1.2rem 0;border-bottom:.08rem solid var(--line)}
+.err .r:first-child{border-top:.14rem solid var(--navy)}
+.err .nm{font-family:"JetBrains Mono",Consolas,monospace;font-size:1.4rem;font-weight:800;color:var(--red)}
+.err p{font-size:1.3rem}
+.err code{display:block;margin-top:.3rem;font-size:1.15rem;background:#f1f3f7;border-radius:.4rem;padding:.2rem .6rem;color:var(--navy);width:max-content}
+.err .fx{color:#0a5f57;font-weight:600}
+.ai1{margin-top:1.6rem;display:flex;gap:1.2rem;align-items:center;background:var(--navy);color:#fff;border-radius:.8rem;padding:1rem 1.6rem}
+.ai1 b{font-size:1.3rem;white-space:nowrap}
+.ai1 span{font-size:1.3rem;color:#ffd27a}
+</style>
+<section class="sl" data-c="4">
+  <h2>빨간 오류가 나면 마지막 줄의 오류 이름부터 봅니다</h2>
+  <div class="body">
+    <div class="err">
+      <div class="r"><span class="nm">SyntaxError</span><p>따옴표 · 괄호 짝이 안 맞을 때<code>print("안녕)</code></p><p class="fx">오류 난 줄에서 짝을 세어 봅니다.</p></div>
+      <div class="r"><span class="nm">TypeError</span><p>문자열과 숫자를 계산할 때<code>"3" + 4</code></p><p class="fx">input 값에 int() · float()를 씌웁니다.</p></div>
+      <div class="r"><span class="nm">NameError</span><p>없는 변수 이름을 쓸 때<code>print(Steps)</code></p><p class="fx">대소문자 · 오타를 확인하고, 앞 셀을 먼저 실행합니다.</p></div>
+    </div>
+    <div class="ai1"><b>그래도 모르겠으면 AI에게</b><span>"이 오류가 왜 났는지 원인만 설명해 줘. 고친 코드는 주지 마."</span></div>
+  </div>
+</section>
+
+<style>
+.ch3{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem}
+.ch3>div{background:#173b2c;color:#fff;border-radius:.9rem;padding:1.5rem;display:flex;flex-direction:column;gap:.8rem}
+.ch3 small{color:#9fe0d6;font-weight:800;font-size:1.1rem}
+.ch3 h3{color:#fff}
+.ch3 p{color:#cfe8d9;font-size:1.25rem}
+.ch3 code{display:block;font-size:1.15rem;background:#0a1a12;border-radius:.5rem;padding:.6rem .8rem;color:#ffd27a;white-space:pre-wrap}
+</style>
+<section class="sl" data-c="4">
+  <h2>먼저 끝냈다면 도전 과제에 도전합니다</h2>
+  <p class="lead">배운 것을 조합해 처음부터 만들어 봅니다. 실습 노트북 맨 아래에 셀이 있습니다.</p>
+  <div class="body ch3">
+    <div><small>도전 1</small><h3>섭씨 → 화씨 변환기</h3><p>섭씨를 입력받아 화씨로 바꿉니다.</p><code>화씨 = 섭씨 × 9 / 5 + 32
+25 → 77.0</code></div>
+    <div><small>도전 2</small><h3>거스름돈 계산기</h3><p>5,000원을 내고 물건값을 입력하면 1,000원 · 500원 · 100원이 몇 개씩 필요한지 출력합니다.</p><code>// 와 % 를 이어서 쓰기</code></div>
+    <div><small>도전 3</small><h3>f-string 자기소개</h3><p>미션 1을 f-string으로 다시 씁니다.</p><code>print(f"제 별명은 {nickname}입니다")</code></div>
+  </div>
+</section>
+
+<style>
+.fm{background:var(--navy);color:#fff;border-radius:.9rem;padding:1.5rem 1.8rem;display:flex;flex-direction:column;gap:.9rem}
+.fm p.big{font-size:2.2rem;font-weight:800;line-height:1.3}
+.fm p.big em{font-style:normal;color:#ffd27a}
+.fm li{font-size:1.25rem;color:#cfe8d9}
+.fm li::before{content:"✓ ";color:#9fe0d6;font-weight:800}
+.tr{display:grid;gap:1rem}
+.tr .r{display:grid;grid-template-columns:1fr 2.4rem 1.5fr;align-items:center;gap:.8rem;border-bottom:.08rem solid var(--line);padding-bottom:1rem}
+.tr .bad{font-size:1.3rem;color:var(--red)}
+.tr .arr{font-size:1.6rem;color:#9aa6bb;font-weight:800;text-align:center}
+.tr .good{font-size:1.3rem;font-weight:700;color:var(--navy)}
+.tr .good small{display:block;font-weight:500}
+</style>
+<section class="sl" data-c="5">
+  <h2>내 주제 10분: 데이터로 답할 질문 후보 3개를 만듭니다</h2>
+  <div class="g body" style="grid-template-columns:.85fr 1.3fr;gap:2.2rem;align-items:start">
+    <div class="fm"><p style="color:#9fe0d6;font-weight:800;font-size:1.15rem">질문 공식</p><p class="big">"<em>○○</em>는 <em>○○</em>에 따라 달라질까?"</p>
+      <ul style="display:grid;gap:.4rem"><li>숫자로 셀 수 있다</li><li>비교할 기준이 있다</li><li>공공데이터가 있을 법하다</li></ul></div>
+    <div class="tr">
+      <div class="r"><span class="bad">미세먼지가 심각할까?</span><span class="arr">→</span><span class="good">인천 미세먼지 농도는 계절에 따라 달라질까?<small>비교할 것: 월, PM10 농도</small></span></div>
+      <div class="r"><span class="bad">청소년은 잠이 부족할까?</span><span class="arr">→</span><span class="good">청소년 수면 시간은 학년에 따라 달라질까?<small>비교할 것: 학년, 수면 시간</small></span></div>
+      <div class="r"><span class="bad">버스가 불편할까?</span><span class="arr">→</span><span class="good">버스 이용객 수는 시간대에 따라 달라질까?<small>비교할 것: 시간대, 이용객 수</small></span></div>
+      <p class="cap">분야 힌트: 환경 · 교통 · 건강 · 교육·진로 · 지역 · 내가 겪은 불편함</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.pr{display:grid;grid-template-columns:1.25fr .9fr;gap:2.2rem;align-items:start}
+.pr .codebox pre{font-family:Pretendard,"Noto Sans KR",sans-serif;font-size:1.4rem;line-height:1.75}
+.promise{border-top:.3rem solid var(--navy);padding-top:1rem;display:grid;gap:.7rem}
+.promise li{display:grid;grid-template-columns:2.2rem 1fr;gap:.7rem;font-size:1.25rem;align-items:center}
+.promise .num{width:2.2rem;height:2.2rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800;font-size:1.1rem}
+</style>
+<section class="sl" data-c="5">
+  <h2>AI는 질문을 넓혀 주고, 고르는 것은 내가 합니다</h2>
+  <div class="body pr">
+    <div><div class="codebox"><div class="hd"><span>생성형 AI 새 대화에 붙여 넣습니다</span><button class="cp" type="button" data-for="p1">프롬프트 복사</button></div><pre id="p1">나는 [관심 있는 장면]에 관심 있는 고등학생이야.
+
+공공데이터로 확인할 수 있는 "○○는 ○○에 따라 달라질까?" 형태의 질문 3개만 제안해 줘.
+
+- 질문마다 비교할 것 두 가지를 적어 줘.
+- 어떤 기관의 통계를 찾아보면 될지 알려 줘.</pre></div>
+      <p class="tip">받은 질문 중 <b>데이터가 있을 것 같은 것을 내가 고르고</b>, 포트폴리오 노트북 <b>AI 사용 기록</b>에 한 줄 남깁니다.</p></div>
+    <div class="promise"><h3>AI 사용 약속</h3><ul style="display:grid;gap:.7rem">
+      <li><span class="num">1</span>먼저 내가 생각하고 묻는다</li>
+      <li><span class="num">2</span>AI가 준 사실은 공식 출처로 확인한다</li>
+      <li><span class="num">3</span>데이터를 만들어 달라고 하지 않는다</li>
+      <li><span class="num">4</span>이름 · 학번 등 개인정보는 넣지 않는다</li>
+      <li><span class="num">5</span>쓸 때마다 기록한다</li></ul></div>
+  </div>
+</section>
+
+<style>
+.pf{display:grid;grid-template-columns:1.3fr 1fr;gap:2.2rem;align-items:start}
+.pfcard{border:.12rem solid var(--line);border-radius:.9rem;overflow:hidden}
+.pfcard .hd{background:#f1f3f7;padding:.7rem 1.2rem;font-size:1.1rem;font-weight:700;color:var(--navy)}
+.pfcard table{width:100%;border-collapse:collapse}
+.pfcard th{font-size:1rem;color:var(--mut);text-align:left;padding:.5rem .8rem;border-bottom:.08rem solid var(--line)}
+.pfcard td{font-size:1.15rem;padding:.7rem .8rem;border-bottom:.08rem solid var(--line);height:2.9rem}
+.pfcard .ex td{color:var(--blue)}
+.ck{display:grid;gap:.8rem}
+.ck label{display:flex;gap:.8rem;align-items:center;font-size:1.3rem;border:.12rem solid var(--line);border-radius:.7rem;padding:.8rem 1rem;cursor:pointer}
+.ck input{width:1.5rem;height:1.5rem;accent-color:var(--teal)}
+</style>
+<section class="sl" data-c="5">
+  <h2>포트폴리오 노트북 1칸에 후보 질문을 적습니다</h2>
+  <div class="body pf">
+    <div class="pfcard"><div class="hd">📁 1. 나의 관심 문제</div><table>
+      <tr><th style="width:3rem">후보</th><th>질문 "○○는 ○○에 따라 달라질까?"</th><th style="width:12rem">비교할 것</th></tr>
+      <tr class="ex"><td>예</td><td>인천 미세먼지 농도는 계절에 따라 달라질까?</td><td>월, PM10</td></tr>
+      <tr><td>1</td><td></td><td></td></tr><tr><td>2</td><td></td><td></td></tr><tr><td>3</td><td></td><td></td></tr></table>
+      <p style="padding:.8rem 1rem;font-size:1.15rem;color:var(--mut)">가장 끌리는 질문과 이유 · 주제는 3차시 데이터 찾기 전까지 바꿀 수 있어요.</p></div>
+    <div><h3 style="margin-bottom:1rem">자기점검</h3><div class="ck">
+      <label><input type="checkbox" id="ck1">내 질문이 "~에 따라 달라질까?" 모양이다</label>
+      <label><input type="checkbox" id="ck2">비교할 것을 2개 이상 적었다</label>
+      <label><input type="checkbox" id="ck3">실습 노트북 미션 1~3을 실행했다</label>
+      <label><input type="checkbox" id="ck4">AI를 썼다면 사용 기록을 남겼다</label></div></div>
+  </div>
+</section>
+
+<style>
+.ex2{display:grid;grid-template-columns:1.2fr 1fr;gap:2.2rem;align-items:start}
+.eq{display:grid;gap:1rem}
+.eq>div{display:grid;grid-template-columns:2.4rem 1fr auto;gap:1rem;align-items:center;border:.12rem solid var(--line);border-radius:.8rem;padding:.9rem 1.1rem}
+.eq .num{width:2.4rem;height:2.4rem;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-weight:800}
+.eq code{font-size:1.4rem;font-weight:700;color:var(--navy)}
+.eq .ans{padding:.4rem .9rem}
+.nx{background:var(--navy);color:#fff;border-radius:.9rem;padding:1.6rem;display:flex;flex-direction:column;gap:.9rem}
+.nx small{color:#9fe0d6;font-weight:800;font-size:1.1rem}
+.nx h3{color:#fff;font-size:1.8rem}
+.nx p{color:#cfe8d9;font-size:1.25rem}
+.nx .pp{color:#ffd27a}
+</style>
+<section class="sl" data-c="5">
+  <h2>출구 퀴즈: 실행하기 전에 답을 먼저 말해 봅니다</h2>
+  <div class="body ex2">
+    <div class="eq">
+      <div><span class="num">1</span><code>print("3" + "4")</code><button class="rv" type="button">정답</button><div class="ans" hidden style="grid-column:2/-1">34 · 문자열은 이어 붙입니다</div></div>
+      <div><span class="num">2</span><code>print(3 + 4)</code><button class="rv" type="button">정답</button><div class="ans" hidden style="grid-column:2/-1">7 · 숫자는 계산합니다</div></div>
+      <div><span class="num">3</span><code>print(7 // 2, 7 % 2)</code><button class="rv" type="button">정답</button><div class="ans" hidden style="grid-column:2/-1">3 1 · 몫은 3, 나머지는 1</div></div>
+    </div>
+    <div class="nx"><small>다음 차시 · 2차시</small><h3>조건문과 반복문</h3><p>컴퓨터가 스스로 판단하고 반복하게 만듭니다.</p><p>미세먼지 등급 판정기 · 입장료 계산기 · 업다운 숫자 게임</p><p class="pp">준비: 내 질문과 관련된 숫자 기준 하나 떠올려 오기</p></div>
+  </div>
+</section>
+
+<style>
+#nav{position:absolute;left:0;right:0;bottom:0;height:2.75rem;display:flex;align-items:center;background:#1a5e37;color:#d4ecdf;padding:0 .75rem 0 4rem;gap:.35rem;z-index:5}
+#nav button{border:0;background:none;height:2.1rem;padding:0 .9rem;border-radius:.4rem;font-size:1rem}
+#nav button:hover{background:#23794a;color:#fff}
+#nav .ch.on{background:#fff;color:#1a5e37;font-weight:700}
+#nav .sp{flex:1}
+#pg{font-size:1rem;min-width:4rem;text-align:center;font-variant-numeric:tabular-nums}
+</style>
+<nav id="nav" aria-label="교안 이동">
+  <button class="ch" data-go="0">처음</button><button class="ch" data-go="1">도입</button><button class="ch" data-go="4">블록 1</button><button class="ch" data-go="7">블록 2</button><button class="ch" data-go="9">블록 3</button><button class="ch" data-go="14">내 주제 · 정리</button>
+  <span class="sp"></span>
+  <button id="prev" type="button" aria-label="이전 장">◀ 이전</button><span id="pg"></span><button id="next" type="button" aria-label="다음 장">다음 ▶</button><button id="full" type="button">전체 화면</button>
+</nav>
+</main>
+
+<script>
+{
+const S=[...document.querySelectorAll('.sl')], CH=[...document.querySelectorAll('#nav .ch')];
+let cur=0;
+function go(i){
+  cur=Math.max(0,Math.min(S.length-1,i));
+  S.forEach((s,k)=>s.classList.toggle('on',k===cur));
+  const c=S[cur].dataset.c;
+  CH.forEach((b,k)=>b.classList.toggle('on',String(k)===c));
+  document.getElementById('pg').textContent=(cur+1)+' / '+S.length;
+  if(location.hash!=='#p'+(cur+1)) history.replaceState(null,'','#p'+(cur+1));
+  document.dispatchEvent(new CustomEvent('slidechange',{detail:{i:cur,c:S[cur].dataset.c}}));
+}
+window.Deck={go,current:()=>cur};
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(+b.dataset.go)));
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.getElementById('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+addEventListener('keydown',e=>{
+  if(e.target.closest&&e.target.closest('input'))return;
+  if(e.target.isContentEditable)return;
+  const k=e.key;
+  if(e.target.closest&&e.target.closest('button')&&(k===' '||k==='Enter'))return;
+  if(['ArrowRight','PageDown',' '].includes(k)){e.preventDefault();go(cur+1)}
+  else if(['ArrowLeft','PageUp'].includes(k)){e.preventDefault();go(cur-1)}
+  else if(k==='Home')go(0); else if(k==='End')go(S.length-1);
+});
+const fromHash=()=>{const m=/^#p(\d+)$/.exec(location.hash);return m?+m[1]-1:0};
+addEventListener('hashchange',()=>go(fromHash()));
+
+/* 결과 보기 */
+document.querySelectorAll('.rv').forEach(b=>b.addEventListener('click',()=>{
+  const a=b.parentElement.querySelector('.ans'); b.dataset.t=b.dataset.t||b.textContent; a.hidden=!a.hidden; b.textContent=a.hidden?b.dataset.t:'숨기기';
+}));
+
+/* 복사 */
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{
+  const t=document.getElementById(b.dataset.for).innerText, old=b.textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='복사됨';b.classList.add('done')}
+  catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById(b.dataset.for));const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='선택됨, Ctrl+C'}
+  setTimeout(()=>{b.textContent=old;b.classList.remove('done')},1800);
+}));
+
+/* 자료형 퀴즈 */
+const TYPES=['int','float','str','bool'];
+document.querySelectorAll('#tq .row').forEach(r=>{
+  const box=r.querySelector('.opts'), fb=r.querySelector('.fb');
+  box.innerHTML=TYPES.map(t=>`<button type="button">${t}</button>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    box.querySelectorAll('button').forEach(x=>x.classList.remove('ok','no'));
+    const ok=b.textContent===r.dataset.a; b.classList.add(ok?'ok':'no');
+    fb.textContent=ok?'정답!':'다시'; fb.style.color=ok?'#0a5f57':'#c8312b';
+  }));
+});
+
+/* 연산자 실험실 (파이썬 규칙) */
+const fmtF=x=>Number.isInteger(x)?x.toFixed(1):String(+x.toPrecision(12));
+function calc(){
+  const a=parseInt(document.getElementById('na').value,10), b=parseInt(document.getElementById('nb').value,10);
+  const ok=Number.isFinite(a)&&Number.isFinite(b);
+  const z='ZeroDivisionError';
+  const pw=()=>{if(!ok)return'-';if(b<0)return fmtF(Math.pow(a,b));const r=BigInt(a)**BigInt(Math.min(b,200));return b>200?'아주 큰 수':r.toString()};
+  const rows=[
+    ['a + b','더하기',ok?a+b:'-'],['a - b','빼기',ok?a-b:'-'],['a * b','곱하기',ok?a*b:'-'],
+    ['a / b','나누기 (float)',!ok?'-':b===0?z:fmtF(a/b)],
+    ['a // b','몫',!ok?'-':b===0?z:Math.floor(a/b)],
+    ['a % b','나머지',!ok?'-':b===0?z:a-b*Math.floor(a/b)],
+    ['a ** b','거듭제곱',pw()],
+    ['a > b','비교 (bool)',ok?(a>b?'True':'False'):'-']];
+  document.getElementById('ops').innerHTML=rows.map(([c,n,v],i)=>`<div class="op${i===4||i===5?' hi':''}"><code>${c}</code><b>${v}</b><small>${n}</small></div>`).join('');
+}
+['na','nb'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+document.querySelectorAll('[data-d]').forEach(b=>b.addEventListener('click',()=>{const[id,d]=b.dataset.d.split(',');const el=document.getElementById(id);el.value=(parseInt(el.value,10)||0)+ +d;calc()}));
+calc();
+go(fromHash());
+}
+</script>
+<script src="assets/config.js"></script>
+<script src="assets/classroom.js"></script>
+<script>
+Classroom.start({
+  session: "s1",
+  blocks: { "1": "도입", "2": "블록 1 · print", "3": "블록 2 · 변수와 자료형", "4": "블록 3 · input과 연산자", "5": "내 주제 · 정리" },
+  go: i => Deck.go(i),
+  current: () => Deck.current()
+});
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "rules": {
+    "courses": {
+      "$course": {
+        ".read": true,
+        ".write": "auth != null && auth.uid === 'TEACHER_UID'"
+      }
+    }
+  }
+}

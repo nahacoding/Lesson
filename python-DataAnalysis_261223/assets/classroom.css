@@ -1,0 +1,44 @@
+/* 잠금 화면 */
+#cr-lock{position:absolute;inset:0 0 2.75rem 0;z-index:4;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.2rem;background:#f3faf5;text-align:center;padding:4rem}
+#cr-lock.on{display:flex}
+#cr-lock .ic{width:6rem;height:6rem;border-radius:50%;background:#1f8a4d;display:grid;place-items:center}
+#cr-lock .ic svg{width:3rem;height:3rem;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#cr-lock h2{font-size:2.2rem;color:#173b2c}
+#cr-lock p{font-size:1.4rem;color:#4b6155}
+#cr-lock button{border:0;background:#1f8a4d;color:#fff;font-size:1.25rem;font-weight:700;border-radius:.6rem;padding:.7rem 1.6rem}
+#nav .ch.lk::after{content:" 🔒";font-size:.85em}
+
+/* 상태 표시 */
+#cr-badge{position:absolute;right:4rem;top:3.95rem;z-index:3;font-size:.95rem;font-weight:700;border-radius:99rem;padding:.15rem .8rem;background:#fff3d6;color:#7a5200;display:none}
+#cr-badge.on{display:block}
+#cr-badge.t{background:#1f8a4d;color:#fff}
+
+/* 교사 버튼과 패널 */
+#cr-tbtn{opacity:.55}
+#cr-tbtn:hover{opacity:1}
+#cr-panel{position:fixed;right:1rem;top:1rem;z-index:20;width:23rem;max-height:calc(100vh - 2rem);overflow:auto;background:#fff;border-radius:1rem;box-shadow:0 .6rem 2.4rem rgba(10,40,25,.35);padding:1.2rem 1.3rem;display:none;font-size:1.1rem;color:#173b2c}
+#cr-panel.on{display:block}
+#cr-panel h3{font-size:1.3rem;margin:0 0 .2rem;display:flex;justify-content:space-between;align-items:center}
+#cr-panel h4{font-size:1rem;color:#4b6155;margin:1rem 0 .4rem}
+#cr-panel .x{border:0;background:none;font-size:1.5rem;line-height:1;color:#4b6155}
+#cr-panel .who{font-size:.95rem;color:#4b6155;margin:0;overflow-wrap:anywhere}
+#cr-panel .msg{font-size:.95rem;background:#fff3d6;color:#6b4800;border-radius:.5rem;padding:.6rem .7rem;margin:.6rem 0;overflow-wrap:anywhere}
+#cr-panel .msg code{background:#fff;border-radius:.3rem;padding:0 .3rem;user-select:all}
+#cr-panel .row{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.45rem 0;border-bottom:1px solid #e3efe7}
+#cr-panel .row span{font-size:1.05rem}
+.sw{position:relative;width:3.6rem;height:1.9rem;border:0;border-radius:99rem;background:#c9d6cf;flex:none;padding:0}
+.sw::after{content:"";position:absolute;top:.2rem;left:.2rem;width:1.5rem;height:1.5rem;border-radius:50%;background:#fff;transition:left .15s}
+.sw[aria-checked=true]{background:#1f8a4d}
+.sw[aria-checked=true]::after{left:1.9rem}
+.sw:disabled{opacity:.5}
+#cr-panel .lab{font-size:.85rem;color:#4b6155;min-width:2.4rem;text-align:right}
+#cr-panel .btns{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+#cr-panel .btns button{border:1px solid #bfd9c8;background:#fff;color:#173b2c;border-radius:.5rem;padding:.4rem .7rem;font-size:.95rem;font-weight:600}
+#cr-panel .btns button.pri{background:#1f8a4d;border-color:#1f8a4d;color:#fff}
+#cr-panel .btns button:disabled{opacity:.45}
+#cr-panel .note{font-size:.9rem;color:#4b6155;margin:.5rem 0 0}
+
+/* 편집 모드 */
+body.cr-edit [data-ek]{outline:2px dashed #7cc49a;outline-offset:2px;border-radius:2px;cursor:text}
+body.cr-edit [data-ek]:focus{outline:2px solid #1f8a4d;background:rgba(31,138,77,.06)}
+body.cr-edit [data-ek].cr-dirty{outline-color:#e0a100}
