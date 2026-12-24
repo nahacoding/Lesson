@@ -46,6 +46,10 @@ code,.mono{font-family:"JetBrains Mono","D2Coding",Consolas,monospace}
 #cover .need{margin-top:1rem;background:var(--soft);border-radius:1rem;padding:1.3rem 1.5rem;display:grid;gap:.4rem}
 #cover .need b{font-size:1.3rem;color:var(--navy)}
 #cover .need span{font-size:1.15rem;color:var(--mut)}
+#cover .need .cl{display:flex;flex-wrap:wrap;gap:.6rem;margin:.3rem 0}
+#cover .need .colab{display:inline-block;background:var(--blue);color:#fff;text-decoration:none;font-weight:700;font-size:1.2rem;border-radius:.5rem;padding:.6rem 1.2rem}
+#cover .need .colab.pf{background:var(--navy)}
+#cover .need .colab:hover{filter:brightness(1.08)}
 .toc{display:flex;flex-direction:column;justify-content:center;padding-bottom:2rem}
 .toc h2{font-size:1.6rem;border-bottom:.14rem solid var(--navy);padding-bottom:.5rem}
 .toc button{display:grid;grid-template-columns:3rem 1fr auto;align-items:center;gap:.6rem;width:100%;text-align:left;border:0;border-bottom:.08rem solid var(--line);background:none;padding:.75rem .3rem}
@@ -62,7 +66,9 @@ code,.mono{font-family:"JetBrains Mono","D2Coding",Consolas,monospace}
     <p class="k">해성여자고등학교 · 파이썬 데이터 분석</p>
     <h1>1차시<br>파이썬 시작: 출력과 변수</h1>
     <p class="sub">print · 변수 · 자료형 · input · 산술 연산자</p>
-    <div class="need"><b>준비물: 구글 계정, 노트북 두 개</b><span>패들렛에서 <b style="font-size:inherit">1차시 실습 노트북</b>과 <b style="font-size:inherit">포트폴리오 노트북</b> 링크를 엽니다.</span></div>
+    <div class="need"><b>준비물: 구글 계정, 노트북 두 개</b><span>아래 버튼으로 <b style="font-size:inherit">1차시 실습 노트북</b>과 <b style="font-size:inherit">포트폴리오 노트북</b>을 Colab에서 엽니다.</span>
+      <span class="cl"><a class="colab" data-nb="1차시_실습노트북_파이썬시작.ipynb" target="_blank" rel="noopener">1차시 실습 노트북 열기 ↗</a><a class="colab pf" data-nb="포트폴리오_노트북.ipynb" target="_blank" rel="noopener">포트폴리오 노트북 열기 ↗</a></span>
+      <span>열린 뒤 <b style="font-size:inherit">파일 → 드라이브에 사본 저장</b>을 먼저 누릅니다. 포트폴리오 사본은 9차시까지 계속 씁니다.</span></div>
   </div>
   <div class="toc"><h2>목차</h2>
     <button data-go="1"><i style="color:#7b8794">01</i><span><b>도입</b><small>9차시 지도, 오늘의 흐름, Colab 준비</small></span><em>2–4</em></button>
@@ -625,6 +631,13 @@ go(fromHash());
 }
 </script>
 <script src="assets/config.js"></script>
+<script>
+{const CC=window.CLASS_CONFIG||{};let base=CC.colabBase||'';
+ if(!base&&/\.github\.io$/.test(location.hostname)){const owner=location.hostname.split('.')[0],parts=location.pathname.split('/').filter(Boolean);
+  const repo=parts[0],dir=parts.slice(1,-1).map(encodeURIComponent).join('/');
+  base='https://colab.research.google.com/github/'+owner+'/'+repo+'/blob/main/'+(dir?dir+'/':'')+encodeURIComponent(CC.notebookDir||'ipynb·Colab')+'/';}
+ document.querySelectorAll('a.colab').forEach(a=>{if(base)a.href=base+encodeURIComponent(a.dataset.nb);else{a.removeAttribute('href');a.style.background='#7b8794';a.textContent=a.textContent.replace(' ↗','')+' (패들렛 링크 사용)'}});}
+</script>
 <script src="assets/classroom.js"></script>
 <script>
 Classroom.start({
