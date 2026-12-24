@@ -15,6 +15,7 @@ window.Classroom = (function () {
   const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 
   let opt = null, mode = 'preview', ref = null, user = null, teacher = false;
+  let lessonOpen = false, homeLoaded = false, homeRef = null;
   let locks = {}, edits = {}, cur = { i: 0, c: '0' }, editing = false, panelOpen = false, wipeArmed = false;
   const $ = id => document.getElementById(id);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -28,7 +29,8 @@ window.Classroom = (function () {
     if (mode === 'preview' || mode === 'offline') return false;
     if (!asStudent && teacher) return false;
     if (mode === 'connecting') return true;
-    return locks[c] !== false;              // 아직 정한 적 없으면 잠금
+    if (!homeLoaded || !lessonOpen) return true;   // 홈 목록에서 이 차시가 잠김
+    return locks[c] !== false;              // 아직 정한 적 없으면 잠금              // 아직 정한 적 없으면 잠금
   }
   function firstOpenSlide() {
     const S = [...document.querySelectorAll('.sl')];
@@ -40,8 +42,10 @@ window.Classroom = (function () {
     const on = lockedFor(cur.c, false);
     box.classList.toggle('on', on);
     if (on) {
-      box.querySelector('h2').textContent = mode === 'connecting' ? '잠금 상태를 확인하는 중입니다' : (opt.blocks[cur.c] + '은(는) 아직 잠겨 있어요');
-      box.querySelector('p').textContent = mode === 'connecting' ? '잠시만 기다려 주세요.' : '선생님이 열어 주면 이 화면이 저절로 바뀝니다. 그동안 앞 블록의 도전 과제를 풀어 보세요.';
+      const wait = mode === 'connecting' || !homeLoaded, whole = !wait && !lessonOpen;
+      box.querySelector('h2').textContent = wait ? '잠금 상태를 확인하는 중입니다' : whole ? '이 차시는 아직 열리지 않았어요' : (opt.blocks[cur.c] + '은(는) 아직 잠겨 있어요');
+      box.querySelector('p').textContent = wait ? '잠시만 기다려 주세요.' : whole ? '선생님이 차시를 열어 주면 이 화면이 저절로 바뀝니다.' : '선생님이 열어 주면 이 화면이 저절로 바뀝니다. 그동안 앞 블록의 도전 과제를 풀어 보세요.';
+      $('cr-back').hidden = whole;
     }
     document.querySelectorAll('#nav .ch').forEach(b => {
       const c = String(b.dataset.c ?? '');
@@ -140,6 +144,8 @@ window.Classroom = (function () {
       h += '<p class="who">' + esc(user.email || '') + '</p><p class="msg">이 계정은 아직 교사로 등록되지 않았습니다. 아래 UID를 Firebase 보안 규칙의 <b>TEACHER_UID</b> 자리에 붙여 넣고 [게시]한 뒤, 이 페이지를 새로 고침하세요.<br><code>' + esc(user.uid) + '</code></p><div class="btns"><button type="button" data-a="logout">로그아웃</button></div>';
     } else {
       h += '<p class="who">' + esc(user.email || '') + ' · 수업 ' + esc(CFG.courseId) + ' / ' + esc(opt.session) + '</p>';
+      h += '<h4>차시 열기 (홈 목록)</h4><div class="row"><span>' + esc(opt.session.replace('s', '')) + '차시 전체</span><span class="lab">' + (lessonOpen ? '열림' : '잠김') + '</span><button class="sw" type="button" role="switch" aria-checked="' + lessonOpen + '" aria-label="이 차시 열기" data-a="lesson"></button></div>';
+      if (!lessonOpen) h += '<p class="note">차시가 잠겨 있으면 블록을 열어도 학생에게는 표지만 보입니다.</p>';
       h += '<h4>블록 잠금 (켜면 학생에게 열림)</h4>';
       Object.keys(opt.blocks).forEach(c => {
         const open = locks[c] === false;
@@ -165,6 +171,7 @@ window.Classroom = (function () {
       if (a === 'close') { panelOpen = false; }
       else if (a === 'login') { await firebase.auth().signInWithPopup(new firebase.auth.GoogleAuthProvider()); }
       else if (a === 'logout') { if (editing) setEditing(false); await firebase.auth().signOut(); }
+      else if (a === 'lesson') { await homeRef.child('open/' + opt.session).set(!lessonOpen); }
       else if (a === 'tog') { const c = el.dataset.c; await ref.child('locks/' + c).set(!(locks[c] === false) ? false : true); }
       else if (a === 'all-open' || a === 'all-lock') { const up = {}; Object.keys(opt.blocks).forEach(c => up[c] = a === 'all-lock'); await ref.child('locks').set(up); }
       else if (a === 'upto') { const keys = Object.keys(opt.blocks), k = keys.indexOf(cur.c), up = {}; keys.forEach((c, i) => up[c] = k < 0 ? true : i > k); await ref.child('locks').set(up); }
@@ -190,6 +197,8 @@ window.Classroom = (function () {
     firebase.initializeApp(CFG.firebase);
     ref = firebase.database().ref('courses/' + CFG.courseId + '/' + opt.session);
     ref.child('locks').on('value', s => { clearTimeout(timer); locks = s.val() || {}; mode = 'live'; paint(); }, () => { mode = 'offline'; paint(); });
+    homeRef = firebase.database().ref('courses/' + CFG.courseId + '/home');
+    homeRef.child('open/' + opt.session).on('value', s => { lessonOpen = s.val() === true; homeLoaded = true; paint(); });
     ref.child('edits').on('value', s => { edits = s.val() || {}; applyEdits(); });
     firebase.auth().onAuthStateChanged(async u => {
       user = u; teacher = false;
